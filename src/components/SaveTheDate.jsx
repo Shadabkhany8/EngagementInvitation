@@ -2,13 +2,13 @@ import React, { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { FaCalendarPlus, FaClock, FaMapMarkerAlt } from 'react-icons/fa';
 import { GiRing } from 'react-icons/gi';
-import { INVITATION_CONTENT } from '../data/content';
+import { useLanguage } from '../context/LanguageContext';
 
 /**
  * Generates and triggers download of an .ics calendar file for the Engagement ceremony.
  */
-function downloadEngagementIcs() {
-  const { couple, event, venue } = INVITATION_CONTENT;
+function downloadEngagementIcs(content) {
+  const { couple, event, venue } = content;
 
   const formatIcsDate = (iso) => {
     const d = new Date(iso);
@@ -58,7 +58,8 @@ function downloadEngagementIcs() {
  * Oasis Green Farms details, and an "Add to Calendar" (.ics) download button.
  */
 export default function SaveTheDate() {
-  const { event, saveTheDate, venue } = INVITATION_CONTENT;
+  const { content } = useLanguage();
+  const { event, saveTheDate, venue } = content;
 
   // Build accurate December grid for the configured year
   const calendarDays = useMemo(() => {
@@ -76,7 +77,7 @@ export default function SaveTheDate() {
     return cells;
   }, [event.dayNumber, event.year]);
 
-  const weekdays = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+  const weekdays = saveTheDate.weekdays;
 
   return (
     <section
@@ -151,7 +152,7 @@ export default function SaveTheDate() {
 
             <motion.button
               type="button"
-              onClick={downloadEngagementIcs}
+              onClick={() => downloadEngagementIcs(content)}
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
               className="mt-8 inline-flex items-center justify-center gap-2.5 rounded-full bg-gold-shimmer px-7 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-emerald-dark shadow-gold transition hover:shadow-gold-lg"
@@ -172,7 +173,7 @@ export default function SaveTheDate() {
             <div className="flex items-center justify-between border-b border-emerald-deep/15 pb-4 mb-5">
               <div>
                 <p className="text-[11px] uppercase tracking-[0.25em] text-emerald-rich font-semibold">
-                  Mark Your Calendar
+                  {saveTheDate.calendarMarkLabel}
                 </p>
                 <h3 className="font-serif text-2xl sm:text-3xl font-bold text-emerald-deep">
                   {event.monthName} {event.year}

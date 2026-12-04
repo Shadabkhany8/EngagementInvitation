@@ -28,9 +28,9 @@ export default {
         },
       },
       fontFamily: {
-        script: ['"Great Vibes"', 'cursive'],
-        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-        sans: ['"Poppins"', 'system-ui', 'sans-serif'],
+        script: ['"Great Vibes"', '"Noto Sans Devanagari"', 'cursive'],
+        serif: ['"Cormorant Garamond"', '"Noto Sans Devanagari"', 'Georgia', 'serif'],
+        sans: ['"Poppins"', '"Noto Sans Devanagari"', 'system-ui', 'sans-serif'],
         arabic: ['"Amiri"', '"Scheherazade New"', 'serif'],
       },
       backgroundImage: {

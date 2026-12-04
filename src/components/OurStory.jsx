@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { FaComments, FaHeart, FaStar } from 'react-icons/fa';
 import { GiRing } from 'react-icons/gi';
-import { INVITATION_CONTENT } from '../data/content';
+import { useLanguage } from '../context/LanguageContext';
 
 const ICON_MAP = {
   sparkles: FaStar,
@@ -16,7 +16,8 @@ const ICON_MAP = {
  * Alternating left-right milestone cards on medium+ screens with a central gold spine.
  */
 export default function OurStory() {
-  const { story } = INVITATION_CONTENT;
+  const { content } = useLanguage();
+  const { story } = content;
 
   return (
     <section

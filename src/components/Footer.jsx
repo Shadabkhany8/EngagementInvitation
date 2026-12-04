@@ -1,14 +1,15 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { GiRing } from 'react-icons/gi';
-import { INVITATION_CONTENT } from '../data/content';
+import { useLanguage } from '../context/LanguageContext';
 
 /**
  * Footer Section
  * Displays closing In Sha Allah message, #MehvishAndFahad hashtag, Dua, and love credit.
  */
 export default function Footer() {
-  const { couple, event, footer, venue } = INVITATION_CONTENT;
+  const { lang, content } = useLanguage();
+  const { couple, event, footer, venue } = content;
 
   return (
     <footer className="relative overflow-hidden border-t border-gold/25 bg-emerald-dark pt-16 pb-12 px-4 sm:px-6 text-center">
@@ -25,7 +26,11 @@ export default function Footer() {
           <GiRing className="text-2xl" />
         </div>
 
-        <h2 className="font-serif italic font-semibold text-3xl sm:text-5xl tracking-wide text-gold-gradient">
+        <h2
+          className={`font-serif font-semibold text-3xl sm:text-5xl tracking-wide text-gold-gradient ${
+            lang === 'hi' ? 'not-italic' : 'italic'
+          }`}
+        >
           {couple.bride} &amp; {couple.groom}
         </h2>
 

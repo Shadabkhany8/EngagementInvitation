@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { INVITATION_CONTENT } from '../data/content';
+import { useLanguage } from '../context/LanguageContext';
 
 /**
  * Calculates remaining days, hours, minutes, and seconds until target ISO timestamp.
@@ -23,42 +23,42 @@ function calculateTimeLeft(targetIso) {
  * Live Countdown Timer to 29th December Engagement Ceremony
  */
 export default function Countdown() {
-  const [timeLeft, setTimeLeft] = useState(() =>
-    calculateTimeLeft(INVITATION_CONTENT.event.isoStartDateTime)
-  );
+  const { content } = useLanguage();
+  const targetIso = content.event.isoStartDateTime;
+  const [timeLeft, setTimeLeft] = useState(() => calculateTimeLeft(targetIso));
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setTimeLeft(calculateTimeLeft(INVITATION_CONTENT.event.isoStartDateTime));
+      setTimeLeft(calculateTimeLeft(targetIso));
     }, 1000);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [targetIso]);
 
   if (timeLeft.total === 0) {
     return (
       <div className="glass-card mx-auto inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium tracking-wider text-gold-light">
-        <span>✨ Today is our Engagement &amp; Ring Ceremony! ✨</span>
+        <span>{content.countdown.todayBanner}</span>
       </div>
     );
   }
 
   const units = [
-    { label: 'Days', value: timeLeft.days },
-    { label: 'Hours', value: timeLeft.hours },
-    { label: 'Minutes', value: timeLeft.minutes },
-    { label: 'Seconds', value: timeLeft.seconds },
+    { key: 'days', label: content.countdown.units.days, value: timeLeft.days },
+    { key: 'hours', label: content.countdown.units.hours, value: timeLeft.hours },
+    { key: 'minutes', label: content.countdown.units.minutes, value: timeLeft.minutes },
+    { key: 'seconds', label: content.countdown.units.seconds, value: timeLeft.seconds },
   ];
 
   return (
     <div
       className="mx-auto grid max-w-md grid-cols-4 gap-2.5 sm:gap-4"
       role="timer"
-      aria-label="Countdown to engagement"
+      aria-label={content.countdown.ariaLabel}
     >
       {units.map((unit) => (
         <motion.div
-          key={unit.label}
+          key={unit.key}
           whileHover={{ y: -3 }}
           className="glass-card flex flex-col items-center justify-center rounded-2xl px-2 py-3 sm:px-4 sm:py-4"
         >

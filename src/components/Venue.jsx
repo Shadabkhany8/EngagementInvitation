@@ -1,14 +1,15 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { FaClock, FaDirections, FaMapMarkerAlt } from 'react-icons/fa';
-import { INVITATION_CONTENT } from '../data/content';
+import { useLanguage } from '../context/LanguageContext';
 
 /**
  * Venue Section
  * Displays Oasis Green Farms details, embedded Google Map, and Get Directions CTA.
  */
 export default function Venue() {
-  const { venue } = INVITATION_CONTENT;
+  const { content } = useLanguage();
+  const { venue } = content;
 
   return (
     <section
@@ -90,7 +91,7 @@ export default function Venue() {
             className="lg:col-span-7 glass-card rounded-3xl p-2.5 sm:p-3 overflow-hidden min-h-[340px] sm:min-h-[420px] flex"
           >
             <iframe
-              title="Map showing Oasis Green Farms, near Choithram Circle"
+              title={venue.mapTitle}
               src={venue.mapEmbedUrl}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"

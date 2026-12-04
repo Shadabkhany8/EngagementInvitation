@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { FaCalendarAlt, FaChevronDown, FaMapMarkerAlt } from 'react-icons/fa';
-import { INVITATION_CONTENT } from '../data/content';
+import { useLanguage } from '../context/LanguageContext';
 import Countdown from './Countdown';
 
 /**
@@ -96,6 +96,7 @@ function InterlockingRingsIcon() {
  * Hero Section with Parallax Backdrop, Bismillah, Couple Names, Date, Venue & Countdown
  */
 export default function Hero() {
+  const { lang, content } = useLanguage();
   const heroRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -105,7 +106,7 @@ export default function Hero() {
   const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '22%']);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.25]);
 
-  const { bismillah, bismillahTranslation, couple, event } = INVITATION_CONTENT;
+  const { bismillah, bismillahTranslation, couple, event, venue, scrollLabel } = content;
 
   return (
     <section
@@ -177,7 +178,11 @@ export default function Hero() {
           transition={{ duration: 0.9, delay: 0.25 }}
           className="my-2"
         >
-          <h1 className="font-serif italic font-semibold text-4xl sm:text-6xl md:text-7xl leading-tight tracking-wide text-gold-gradient drop-shadow-[0_4px_20px_rgba(0,0,0,0.45)]">
+          <h1
+            className={`font-serif font-semibold text-4xl sm:text-6xl md:text-7xl leading-tight tracking-wide text-gold-gradient drop-shadow-[0_4px_20px_rgba(0,0,0,0.45)] ${
+              lang === 'hi' ? 'not-italic' : 'italic'
+            }`}
+          >
             <span className="block">{couple.bride}</span>
             <span className="my-1 block font-serif text-2xl sm:text-3xl italic text-rosegold-light">
               &amp;
@@ -218,7 +223,7 @@ export default function Hero() {
           </div>
           <div className="glass-card inline-flex items-center gap-2.5 rounded-full px-6 py-2.5 text-sm sm:text-base font-medium text-cream">
             <FaMapMarkerAlt className="text-rosegold shrink-0" />
-            <span>{INVITATION_CONTENT.venue.name}</span>
+            <span>{venue.name}</span>
           </div>
         </motion.div>
 
@@ -240,7 +245,7 @@ export default function Hero() {
           transition={{ delay: 1.1 }}
           className="mt-10 inline-flex flex-col items-center gap-1.5 text-xs uppercase tracking-[0.25em] text-gold-light/80 transition hover:text-gold"
         >
-          <span>Scroll</span>
+          <span>{scrollLabel}</span>
           <motion.span
             animate={{ y: [0, 7, 0] }}
             transition={{ repeat: Infinity, duration: 1.8, ease: 'easeInOut' }}

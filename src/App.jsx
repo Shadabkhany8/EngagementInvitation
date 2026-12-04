@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { FaMusic, FaVolumeMute } from 'react-icons/fa';
-import { INVITATION_CONTENT } from './data/content';
+import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import Petals from './components/Petals';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -15,6 +15,8 @@ import Footer from './components/Footer';
  * Displays briefly on initial load with a dual-ring gold spinner and couple monogram.
  */
 function GoldenLoader() {
+  const { content } = useLanguage();
+
   return (
     <motion.div
       key="loader"
@@ -38,7 +40,7 @@ function GoldenLoader() {
         />
         {/* Monogram */}
         <span className="font-serif text-2xl font-semibold uppercase tracking-[0.14em] text-gold-gradient">
-          {INVITATION_CONTENT.couple.monogram}
+          {content.couple.monogram}
         </span>
       </div>
       <motion.p
@@ -48,10 +50,10 @@ function GoldenLoader() {
         className="mt-5 font-arabic text-xl text-gold-light/90"
         dir="rtl"
       >
-        {INVITATION_CONTENT.bismillah}
+        {content.bismillah}
       </motion.p>
       <p className="mt-1 text-xs uppercase tracking-[0.28em] text-cream/70">
-        Engagement Invitation
+        {content.loaderLabel}
       </p>
     </motion.div>
   );
@@ -63,6 +65,7 @@ function GoldenLoader() {
  * via the browser Web Audio API so it works reliably offline without external audio files.
  */
 function MusicToggle() {
+  const { content } = useLanguage();
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef(null);
   const ctxRef = useRef(null);
@@ -138,7 +141,7 @@ function MusicToggle() {
   };
 
   const toggleMusic = () => {
-    const { audioUrl } = INVITATION_CONTENT.music;
+    const { audioUrl } = content.music;
     if (audioUrl) {
       if (!audioRef.current) {
         audioRef.current = new Audio(audioUrl);
@@ -164,7 +167,7 @@ function MusicToggle() {
     }
   };
 
-  if (!INVITATION_CONTENT.music.enabled) return null;
+  if (!content.music.enabled) return null;
 
   return (
     <motion.button
@@ -175,8 +178,8 @@ function MusicToggle() {
       transition={{ delay: 1.2 }}
       whileHover={{ scale: 1.06 }}
       whileTap={{ scale: 0.95 }}
-      aria-label={isPlaying ? 'Mute ambient music' : 'Play ambient music'}
-      title={isPlaying ? 'Pause ambient melody' : 'Play ambient melody'}
+      aria-label={isPlaying ? content.music.ariaMute : content.music.ariaPlay}
+      title={isPlaying ? content.music.ariaMute : content.music.ariaPlay}
       className="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 rounded-full glass-card px-4 py-2.5 text-xs font-medium text-gold-light shadow-gold transition hover:border-gold/70"
     >
       <span
@@ -187,7 +190,7 @@ function MusicToggle() {
         {isPlaying ? <FaMusic className="text-xs" /> : <FaVolumeMute className="text-xs" />}
       </span>
       <span className="hidden sm:inline tracking-wide">
-        {isPlaying ? 'Sound On' : 'Play Chime'}
+        {isPlaying ? content.music.soundOn : content.music.soundOff}
       </span>
     </motion.button>
   );
@@ -202,25 +205,27 @@ export default function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-emerald-dark text-cream selection:bg-gold/30 selection:text-cream">
-      <AnimatePresence>{loading && <GoldenLoader />}</AnimatePresence>
+    <LanguageProvider>
+      <div className="relative min-h-screen bg-emerald-dark text-cream selection:bg-gold/30 selection:text-cream">
+        <AnimatePresence>{loading && <GoldenLoader />}</AnimatePresence>
 
-      {/* Ambient Floating Golden Petals */}
-      <Petals />
+        {/* Ambient Floating Golden Petals */}
+        <Petals />
 
-      {/* Top Sticky Transparent -> Solid Navigation */}
-      <Navbar />
+        {/* Top Sticky Transparent -> Solid Navigation */}
+        <Navbar />
 
-      {/* Main Invitation Sections in Order */}
-      <main className="relative z-10">
-        <Hero />
-        <SaveTheDate />
-        <OurStory />
-        <Venue />
-      </main>
+        {/* Main Invitation Sections in Order */}
+        <main className="relative z-10">
+          <Hero />
+          <SaveTheDate />
+          <OurStory />
+          <Venue />
+        </main>
 
-      <Footer />
-      <MusicToggle />
-    </div>
+        <Footer />
+        <MusicToggle />
+      </div>
+    </LanguageProvider>
   );
 }
