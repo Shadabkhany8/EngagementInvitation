@@ -33,9 +33,9 @@ export const INVITATION_CONTENT = {
      * Target date/time for the live countdown & .ics calendar file.
      * Format: YYYY-MM-DDTHH:mm:ss (local time)
      */
-    isoStartDateTime: '2026-12-29T18:30:00',
-    isoEndDateTime: '2026-12-29T22:30:00',
-    timeDisplay: '6:30 PM Onwards',
+    isoStartDateTime: '2026-12-29T19:00:00',
+    isoEndDateTime: '2026-12-29T23:00:00',
+    timeDisplay: '7 PM Onwards',
     ceremonyNote: 'Ring Exchange at 7:30 PM followed by Dinner',
     calendarDescription:
       'Join us to celebrate the Engagement & Ring Ceremony (Sagai) of Mehvish Khan & Sayyed Fahad Ali at Green Oasis Farm. #MehvishAndFahad',
@@ -100,7 +100,7 @@ export const INVITATION_CONTENT = {
     name: 'Green Oasis Farm',
     addressLine1: 'Green Oasis Farm, Lush Garden Lawns',
     addressLine2: 'Main Farmhouse Avenue (Update with exact street / city)',
-    timing: 'Tuesday, 29th December • 6:30 PM Onwards',
+    timing: 'Tuesday, 29th December • 7 PM Onwards',
     mapEmbedUrl:
       'https://maps.google.com/maps?q=Green%20Oasis%20Farm&t=&z=14&ie=UTF8&iwloc=&output=embed',
     directionsUrl:
