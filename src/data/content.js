@@ -33,7 +33,7 @@ export const TRANSLATIONS = {
       monogram: 'M & F',
       subtitle: 'are getting engaged',
       tagline:
-        'With the blessings of Allah (SWT) and our beloved families, we invite you to share in the joy of our Sagai & Ring Ceremony.',
+        'With the blessings of Allah and our beloved families, we invite you to share in the joy of our Sagai & Ring Ceremony.',
       hashtag: '#MehvishAndFahad',
     },
 
@@ -87,7 +87,7 @@ export const TRANSLATIONS = {
           date: 'The Rishta',
           icon: 'sparkles',
           description:
-            'With the grace of Allah (SWT), our elders came together with warmth, respect, and hopeful prayers for a shared future.',
+            'With the grace of Allah, our elders came together with warmth, respect, and hopeful prayers for a shared future.',
         },
         {
           id: 'warm-gatherings',
@@ -171,7 +171,7 @@ export const TRANSLATIONS = {
       monogram: 'M & F',
       subtitle: 'की सगाई होने जा रही है',
       tagline:
-        'अल्लाह (SWT) के करम और हमारे परिवार वालों की दुआओं के साथ, हम आपको अपनी सगाई और रिंग सेरेमनी की ख़ुशियों में शामिल होने की दावत देते हैं।',
+        'अल्लाह के करम और हमारे परिवार वालों की दुआओं के साथ, हम आपको अपनी सगाई और रिंग सेरेमनी की ख़ुशियों में शामिल होने की दावत देते हैं।',
       hashtag: '#MehvishAndFahad',
     },
 
@@ -225,7 +225,7 @@ export const TRANSLATIONS = {
           date: 'रिश्ते की बात',
           icon: 'sparkles',
           description:
-            'अल्लाह (SWT) के फ़ज़्ल से, दोनों परिवारों के बड़े बुज़ुर्ग मोहब्बत, इज़्ज़त और नेक उम्मीदों के साथ एक हुए।',
+            'अल्लाह के फ़ज़्ल से, दोनों परिवारों के बड़े बुज़ुर्ग मोहब्बत, इज़्ज़त और नेक उम्मीदों के साथ एक हुए।',
         },
         {
           id: 'warm-gatherings',
