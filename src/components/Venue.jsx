@@ -5,7 +5,7 @@ import { INVITATION_CONTENT } from '../data/content';
 
 /**
  * Venue Section
- * Displays Green Oasis Farm details, embedded Google Map, and Get Directions CTA.
+ * Displays Oasis Green Farms details, embedded Google Map, and Get Directions CTA.
  */
 export default function Venue() {
   const { venue } = INVITATION_CONTENT;
@@ -90,7 +90,7 @@ export default function Venue() {
             className="lg:col-span-7 glass-card rounded-3xl p-2.5 sm:p-3 overflow-hidden min-h-[340px] sm:min-h-[420px] flex"
           >
             <iframe
-              title="Map showing Green Oasis Farm"
+              title="Map showing Oasis Green Farms, near Choithram Circle"
               src={venue.mapEmbedUrl}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"

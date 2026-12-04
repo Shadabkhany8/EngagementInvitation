@@ -29,7 +29,7 @@ function downloadEngagementIcs() {
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'BEGIN:VEVENT',
-    `UID:engagement-mehvish-fahad-${event.year}@greenoasisfarm`,
+    `UID:engagement-mehvish-fahad-${event.year}@oasisgreenfarms`,
     `DTSTAMP:${formatIcsDate(new Date().toISOString())}`,
     `DTSTART:${formatIcsDate(event.isoStartDateTime)}`,
     `DTEND:${formatIcsDate(event.isoEndDateTime)}`,
@@ -55,7 +55,7 @@ function downloadEngagementIcs() {
 /**
  * Save The Date Section
  * Features large "29" + "December" typography, a calendar-style card highlighting the 29th,
- * Green Oasis Farm details, and an "Add to Calendar" (.ics) download button.
+ * Oasis Green Farms details, and an "Add to Calendar" (.ics) download button.
  */
 export default function SaveTheDate() {
   const { event, saveTheDate, venue } = INVITATION_CONTENT;

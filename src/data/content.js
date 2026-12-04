@@ -38,7 +38,7 @@ export const INVITATION_CONTENT = {
     timeDisplay: '7 PM Onwards',
     ceremonyNote: 'Ring Exchange at 7:30 PM followed by Dinner',
     calendarDescription:
-      'Join us to celebrate the Engagement & Ring Ceremony (Sagai) of Mehvish Khan & Sayyed Fahad Ali at Green Oasis Farm. #MehvishAndFahad',
+      'Join us to celebrate the Engagement & Ring Ceremony (Sagai) of Mehvish Khan & Sayyed Fahad Ali at Oasis Green Farms, near Choithram Circle, Indore. #MehvishAndFahad',
   },
 
   saveTheDate: {
@@ -89,7 +89,7 @@ export const INVITATION_CONTENT = {
         date: '29th December',
         icon: 'ring',
         description:
-          'Alhamdulillah! We gather with our loved ones at Green Oasis Farm to exchange rings and begin our Sagai chapter together.',
+          'Alhamdulillah! We gather with our loved ones at Oasis Green Farms to exchange rings and begin our Sagai chapter together.',
       },
     ],
   },
@@ -97,14 +97,14 @@ export const INVITATION_CONTENT = {
   venue: {
     eyebrow: 'The Venue',
     heading: 'Where We Celebrate',
-    name: 'Green Oasis Farm',
-    addressLine1: 'Green Oasis Farm, Lush Garden Lawns',
-    addressLine2: 'Main Farmhouse Avenue (Update with exact street / city)',
+    name: 'Oasis Green Farms',
+    addressLine1: 'Near Hyderabadi Point Restaurant',
+    addressLine2: 'Near Choithram Circle, Indore, Madhya Pradesh',
     timing: 'Tuesday, 29th December • 7 PM Onwards',
     mapEmbedUrl:
-      'https://maps.google.com/maps?q=Green%20Oasis%20Farm&t=&z=14&ie=UTF8&iwloc=&output=embed',
+      'https://maps.google.com/maps?q=Oasis%20Green%20Farms%20near%20Hyderabadi%20point%20restaurant%20Choithram%20Circle%20Indore&t=&z=15&ie=UTF8&iwloc=&output=embed',
     directionsUrl:
-      'https://www.google.com/maps/search/?api=1&query=Green+Oasis+Farm',
+      'https://www.google.com/maps/search/?api=1&query=Oasis+Green+Farms+near+Hyderabadi+point+restaurant+near+Choithram+Circle+Indore',
     directionsLabel: 'Get Directions',
   },
 

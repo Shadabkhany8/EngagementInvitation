@@ -5,7 +5,7 @@ A modern, single-page **Engagement (Sagai / Ring Ceremony)** invitation website 
 - **Bride:** Mehvish Khan
 - **Groom:** Sayyed Fahad Ali
 - **Engagement Date:** 29th December
-- **Venue:** Green Oasis Farm
+- **Venue:** Oasis Green Farms (Near Hyderabadi Point Restaurant, Near Choithram Circle)
 - **Hashtag:** `#MehvishAndFahad`
 
 ---
@@ -16,7 +16,7 @@ A modern, single-page **Engagement (Sagai / Ring Ceremony)** invitation website 
 - **Hero Section** with Bismillah header, interlocking gold rings & rotating mandala decoration, parallax backdrop, and live countdown timer
 - **Save the Date** with large `29 December` showcase, highlighted calendar card, and one-click `.ics` calendar download
 - **Our Story Timeline** with 4 editable milestones (First Meet, First Conversation, The Proposal, Engagement)
-- **Venue & Map** featuring Green Oasis Farm details, embedded Google Map, and Get Directions link
+- **Venue & Map** featuring Oasis Green Farms details, embedded Google Map, and Get Directions link
 - **Extras:** Floating golden petals, golden ring loading screen, sticky transparent-to-solid navbar, mobile drawer, and optional ambient sound toggle
 
 ---
