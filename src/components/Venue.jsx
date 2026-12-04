@@ -1,11 +1,11 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FaClock, FaDirections, FaMapMarkerAlt, FaTshirt } from 'react-icons/fa';
+import { FaClock, FaDirections, FaMapMarkerAlt } from 'react-icons/fa';
 import { INVITATION_CONTENT } from '../data/content';
 
 /**
  * Venue Section
- * Displays Green Oasis Farm details, dress code, embedded Google Map, and Get Directions CTA.
+ * Displays Green Oasis Farm details, embedded Google Map, and Get Directions CTA.
  */
 export default function Venue() {
   const { venue } = INVITATION_CONTENT;
@@ -64,17 +64,6 @@ export default function Venue() {
                 <div className="flex items-start gap-3">
                   <FaClock className="mt-1 text-rosegold shrink-0" />
                   <p>{venue.timing}</p>
-                </div>
-
-                {/* Dress Code Box */}
-                <div className="mt-6 rounded-2xl border border-rosegold/35 bg-rosegold/10 p-4">
-                  <div className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-rosegold-light font-semibold">
-                    <FaTshirt className="text-sm" />
-                    <span>{venue.dressCodeTitle}</span>
-                  </div>
-                  <p className="mt-1.5 text-sm text-cream/90 leading-relaxed">
-                    {venue.dressCode}
-                  </p>
                 </div>
               </div>
             </div>

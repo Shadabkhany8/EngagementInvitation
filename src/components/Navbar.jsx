@@ -28,11 +28,10 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
-        scrolled
-          ? 'bg-emerald-dark/92 backdrop-blur-md border-b border-gold/25 shadow-lg py-3'
-          : 'bg-transparent py-5'
-      }`}
+      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${scrolled
+        ? 'bg-emerald-dark/92 backdrop-blur-md border-b border-gold/25 shadow-lg py-3'
+        : 'bg-transparent py-5'
+        }`}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Couple Monogram Brand */}

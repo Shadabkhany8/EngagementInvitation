@@ -77,9 +77,8 @@ export default function OurStory() {
 
                   {/* Alternating Card Wrapper */}
                   <div
-                    className={`w-full pl-16 md:pl-0 md:w-1/2 ${
-                      isLeftOnDesktop ? 'md:pr-12 md:text-right' : 'md:ml-auto md:pl-12 md:text-left'
-                    }`}
+                    className={`w-full pl-16 md:pl-0 md:w-1/2 ${isLeftOnDesktop ? 'md:pr-12 md:text-right' : 'md:ml-auto md:pl-12 md:text-left'
+                      }`}
                   >
                     <motion.div
                       whileHover={{ y: -4 }}

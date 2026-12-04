@@ -101,9 +101,6 @@ export const INVITATION_CONTENT = {
     addressLine1: 'Green Oasis Farm, Lush Garden Lawns',
     addressLine2: 'Main Farmhouse Avenue (Update with exact street / city)',
     timing: 'Tuesday, 29th December • 6:30 PM Onwards',
-    dressCodeTitle: 'Dress Code',
-    dressCode:
-      'Ethnic Elegance — Emerald Green, Ivory, Champagne Gold, or Rose Gold Attire',
     mapEmbedUrl:
       'https://maps.google.com/maps?q=Green%20Oasis%20Farm&t=&z=14&ie=UTF8&iwloc=&output=embed',
     directionsUrl:
