@@ -50,46 +50,46 @@ export const INVITATION_CONTENT = {
   },
 
   story: {
-    eyebrow: 'Our Journey',
-    heading: 'Written in the Stars',
+    eyebrow: 'The Beginning',
+    heading: 'Two Families, One Prayer',
     subtitle:
-      'Every meaningful bond begins with a quiet prayer and unfolds through cherished moments.',
+      'When two families unite with sincere duas and Allah’s barakah, a beautiful lifelong bond begins.',
     milestones: [
       {
-        id: 'first-meet',
-        key: 'firstMeet',
-        title: 'First Meet',
-        date: 'Spring Chapter',
+        id: 'family-introduction',
+        key: 'familyIntroduction',
+        title: 'Family Introduction',
+        date: 'The Rishta',
         icon: 'sparkles',
         description:
-          'What began as a warm family introduction quickly turned into effortless smiles and an unmistakable sense of comfort.',
+          'With the grace of Allah (SWT), our elders came together with warmth, respect, and hopeful prayers for a shared future.',
       },
       {
-        id: 'first-conversation',
-        key: 'firstConversation',
-        title: 'First Conversation',
-        date: 'Endless Talks',
+        id: 'warm-gatherings',
+        key: 'warmGatherings',
+        title: 'Families Meet & Connect',
+        date: 'Blessed Meetings',
         icon: 'chat',
         description:
-          'Hours passed like minutes as we discovered shared dreams, values, laughter, and a peaceful harmony in each other’s words.',
+          'Hearts connected effortlessly over heartfelt conversations and shared values — turning two respected households into one family.',
       },
       {
-        id: 'proposal',
-        key: 'proposal',
-        title: 'The Proposal',
-        date: 'A Heartfelt Yes',
+        id: 'elders-blessings',
+        key: 'eldersBlessings',
+        title: "Parents' Blessings",
+        date: 'Alhamdulillah',
         icon: 'heart',
         description:
-          'Surrounded by gratitude and sincerity, we chose each other with our families’ blessings and a promise for tomorrow.',
+          'Guided by faith, gratitude, and our parents’ wholehearted duas, both families happily gave their consent to this blessed bond.',
       },
       {
         id: 'engagement',
         key: 'engagement',
-        title: 'Engagement',
+        title: 'Engagement Ceremony',
         date: '29th December',
         icon: 'ring',
         description:
-          'Alhamdulillah! We gather with our loved ones at Oasis Green Farms to exchange rings and begin our Sagai chapter together.',
+          'In Sha Allah, we gather with our loved ones at Oasis Green Farms to exchange rings and celebrate our Sagai evening together.',
       },
     ],
   },
