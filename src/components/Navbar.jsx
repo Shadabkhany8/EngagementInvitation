@@ -43,7 +43,7 @@ export default function Navbar() {
           <span className="flex h-9 w-9 items-center justify-center rounded-full border border-gold/50 bg-emerald-deep/70 text-gold transition-transform duration-300 group-hover:scale-105 group-hover:border-gold">
             <GiRing className="text-lg" />
           </span>
-          <span className="font-script text-2xl sm:text-3xl text-gold-gradient leading-none pt-1">
+          <span className="font-serif text-xl sm:text-2xl font-semibold uppercase tracking-[0.16em] text-gold-gradient leading-none">
             {INVITATION_CONTENT.couple.monogram}
           </span>
         </a>

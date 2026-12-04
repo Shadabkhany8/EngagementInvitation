@@ -202,11 +202,10 @@ export default function SaveTheDate() {
                 return (
                   <div
                     key={cell.key}
-                    className={`relative flex h-9 sm:h-11 items-center justify-center rounded-full text-sm font-medium transition ${
-                      cell.isTarget
-                        ? 'bg-emerald-deep text-gold-light font-bold shadow-lg ring-2 ring-gold ring-offset-2 ring-offset-cream'
-                        : 'text-emerald-dark/80 hover:bg-emerald-deep/10'
-                    }`}
+                    className={`relative flex h-9 sm:h-11 items-center justify-center rounded-full text-sm font-medium transition ${cell.isTarget
+                      ? 'bg-emerald-deep text-gold-light font-bold shadow-lg ring-2 ring-gold ring-offset-2 ring-offset-cream'
+                      : 'text-emerald-dark/80 hover:bg-emerald-deep/10'
+                      }`}
                   >
                     <span>{cell.day}</span>
                     {cell.isTarget && (

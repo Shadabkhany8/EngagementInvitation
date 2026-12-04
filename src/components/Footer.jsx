@@ -25,7 +25,7 @@ export default function Footer() {
           <GiRing className="text-2xl" />
         </div>
 
-        <h2 className="font-script text-4xl sm:text-5xl text-gold-gradient">
+        <h2 className="font-serif italic font-semibold text-3xl sm:text-5xl tracking-wide text-gold-gradient">
           {couple.bride} &amp; {couple.groom}
         </h2>
 

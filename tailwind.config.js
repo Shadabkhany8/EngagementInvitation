@@ -5,26 +5,26 @@ export default {
     extend: {
       colors: {
         emerald: {
-          deep: '#0B3D2E',
-          dark: '#06261C',
-          rich: '#11523E',
-          soft: '#1A6B52',
+          deep: '#10392E',
+          dark: '#09221B',
+          rich: '#1A4E40',
+          soft: '#2D6B5B',
         },
         gold: {
-          DEFAULT: '#D4AF37',
-          light: '#F3DF99',
-          bright: '#E8C55A',
-          dark: '#A6831B',
+          DEFAULT: '#DFC17B',
+          light: '#F6E9C9',
+          bright: '#ECD398',
+          dark: '#B08C46',
         },
         cream: {
-          DEFAULT: '#FDF6E3',
-          warm: '#F7EBD0',
-          soft: '#FFFBF0',
+          DEFAULT: '#FAF4EA',
+          warm: '#F1E6D2',
+          soft: '#FFFDF9',
         },
         rosegold: {
-          DEFAULT: '#D49B94',
-          light: '#EED2CD',
-          deep: '#B76E79',
+          DEFAULT: '#D9A79C',
+          light: '#F2DCD7',
+          deep: '#B57A71',
         },
       },
       fontFamily: {
@@ -35,14 +35,14 @@ export default {
       },
       backgroundImage: {
         'emerald-radial':
-          'radial-gradient(circle at top center, #135A44 0%, #0B3D2E 45%, #06261C 100%)',
+          'radial-gradient(circle at top center, #184D3F 0%, #10392E 48%, #09221B 100%)',
         'gold-shimmer':
-          'linear-gradient(135deg, #A6831B 0%, #D4AF37 35%, #F6E5A8 50%, #D4AF37 65%, #A6831B 100%)',
+          'linear-gradient(135deg, #B08C46 0%, #DFC17B 35%, #F6E9C9 50%, #DFC17B 65%, #B08C46 100%)',
       },
       boxShadow: {
-        gold: '0 0 25px rgba(212, 175, 55, 0.25)',
-        'gold-lg': '0 10px 40px -10px rgba(212, 175, 55, 0.35)',
-        glass: '0 8px 32px 0 rgba(4, 24, 18, 0.45)',
+        gold: '0 0 25px rgba(223, 193, 123, 0.24)',
+        'gold-lg': '0 10px 40px -10px rgba(223, 193, 123, 0.34)',
+        glass: '0 8px 32px 0 rgba(9, 34, 27, 0.45)',
       },
       animation: {
         'spin-slow': 'spin 28s linear infinite',

@@ -18,7 +18,7 @@ function MandalaRingDecoration() {
         viewBox="0 0 500 500"
         className="h-[460px] w-[460px] sm:h-[620px] sm:w-[620px] lg:h-[740px] lg:w-[740px] opacity-25 animate-spin-slow"
       >
-        <g stroke="#D4AF37" strokeWidth="0.8" fill="none">
+        <g stroke="#DFC17B" strokeWidth="0.8" fill="none">
           <circle cx="250" cy="250" r="230" strokeDasharray="6 6" />
           <circle cx="250" cy="250" r="205" />
           <circle cx="250" cy="250" r="175" strokeDasharray="3 5" />
@@ -27,7 +27,7 @@ function MandalaRingDecoration() {
             return (
               <g key={idx} transform={`rotate(${angle} 250 250)`}>
                 <path d="M250 20 Q275 85 250 150 Q225 85 250 20 Z" strokeOpacity="0.55" />
-                <circle cx="250" cy="36" r="3" fill="#D4AF37" fillOpacity="0.5" />
+                <circle cx="250" cy="36" r="3" fill="#DFC17B" fillOpacity="0.5" />
               </g>
             );
           })}
@@ -39,7 +39,7 @@ function MandalaRingDecoration() {
         viewBox="0 0 360 360"
         className="absolute h-[320px] w-[320px] sm:h-[430px] sm:w-[430px] opacity-25 animate-spin-reverse-slow"
       >
-        <g stroke="#D49B94" strokeWidth="0.9" fill="none">
+        <g stroke="#D9A79C" strokeWidth="0.9" fill="none">
           <circle cx="180" cy="180" r="162" strokeDasharray="10 6" />
           <rect
             x="65"
@@ -68,17 +68,17 @@ function InterlockingRingsIcon() {
       className="mx-auto my-3 flex items-center justify-center"
       aria-hidden="true"
     >
-      <svg viewBox="0 0 120 64" className="h-12 w-24 drop-shadow-[0_0_12px_rgba(212,175,55,0.45)]">
+      <svg viewBox="0 0 120 64" className="h-12 w-24 drop-shadow-[0_0_12px_rgba(223,193,123,0.45)]">
         <defs>
           <linearGradient id="ringGold1" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#FFF2C2" />
-            <stop offset="50%" stopColor="#D4AF37" />
-            <stop offset="100%" stopColor="#A6831B" />
+            <stop offset="0%" stopColor="#FFF6DF" />
+            <stop offset="50%" stopColor="#DFC17B" />
+            <stop offset="100%" stopColor="#B08C46" />
           </linearGradient>
           <linearGradient id="ringRose" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#F5DFDB" />
-            <stop offset="50%" stopColor="#D49B94" />
-            <stop offset="100%" stopColor="#B76E79" />
+            <stop offset="0%" stopColor="#F5E4E0" />
+            <stop offset="50%" stopColor="#D9A79C" />
+            <stop offset="100%" stopColor="#B57A71" />
           </linearGradient>
         </defs>
         {/* Left Ring */}
@@ -86,7 +86,7 @@ function InterlockingRingsIcon() {
         {/* Right Ring */}
         <circle cx="76" cy="34" r="19" fill="none" stroke="url(#ringRose)" strokeWidth="4" />
         {/* Diamond Sparkle on Top */}
-        <polygon points="60,6 66,14 60,22 54,14" fill="#FFF7D6" stroke="#D4AF37" strokeWidth="1" />
+        <polygon points="60,6 66,14 60,22 54,14" fill="#FFF9E8" stroke="#DFC17B" strokeWidth="1" />
       </svg>
     </motion.div>
   );
@@ -170,14 +170,14 @@ export default function Hero() {
         {/* Interlocking Rings */}
         <InterlockingRingsIcon />
 
-        {/* Couple Names in Script */}
+        {/* Couple Names */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.25 }}
           className="my-2"
         >
-          <h1 className="font-script text-5xl sm:text-7xl md:text-8xl leading-tight text-gold-gradient drop-shadow-[0_4px_20px_rgba(0,0,0,0.45)]">
+          <h1 className="font-serif italic font-semibold text-4xl sm:text-6xl md:text-7xl leading-tight tracking-wide text-gold-gradient drop-shadow-[0_4px_20px_rgba(0,0,0,0.45)]">
             <span className="block">{couple.bride}</span>
             <span className="my-1 block font-serif text-2xl sm:text-3xl italic text-rosegold-light">
               &amp;

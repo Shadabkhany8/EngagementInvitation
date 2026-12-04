@@ -37,7 +37,7 @@ function GoldenLoader() {
           className="absolute inset-3 rounded-full border border-gold-light/20 border-b-gold-light"
         />
         {/* Monogram */}
-        <span className="font-script text-3xl text-gold-gradient tracking-wide">
+        <span className="font-serif text-2xl font-semibold uppercase tracking-[0.14em] text-gold-gradient">
           {INVITATION_CONTENT.couple.monogram}
         </span>
       </div>

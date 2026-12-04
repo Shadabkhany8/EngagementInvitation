@@ -58,7 +58,7 @@ export default function Petals() {
           <svg
             viewBox="0 0 24 32"
             fill="none"
-            className="w-full h-full drop-shadow-[0_0_6px_rgba(212,175,55,0.35)]"
+            className="w-full h-full drop-shadow-[0_0_6px_rgba(223,193,123,0.35)]"
           >
             <path
               d="M12 1C18.5 7 22 15 19.5 23C17.5 28.5 14 31 12 31C10 31 6.5 28.5 4.5 23C2 15 5.5 7 12 1Z"
@@ -74,8 +74,8 @@ export default function Petals() {
                 y2="30"
                 gradientUnits="userSpaceOnUse"
               >
-                <stop stopColor="#F3DF99" />
-                <stop offset="1" stopColor="#D4AF37" />
+                <stop stopColor="#F6E9C9" />
+                <stop offset="1" stopColor="#DFC17B" />
               </linearGradient>
               <linearGradient
                 id="rosePetalGrad"
@@ -85,8 +85,8 @@ export default function Petals() {
                 y2="30"
                 gradientUnits="userSpaceOnUse"
               >
-                <stop stopColor="#EED2CD" />
-                <stop offset="1" stopColor="#D49B94" />
+                <stop stopColor="#F2DCD7" />
+                <stop offset="1" stopColor="#D9A79C" />
               </linearGradient>
             </defs>
           </svg>
