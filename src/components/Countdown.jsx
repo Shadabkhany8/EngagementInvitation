@@ -52,7 +52,7 @@ export default function Countdown() {
 
   return (
     <div
-      className="mx-auto grid max-w-md grid-cols-4 gap-2 sm:gap-3.5"
+      className="mx-auto grid max-w-md grid-cols-4 gap-2.5 sm:gap-4"
       role="timer"
       aria-label="Countdown to engagement"
     >
@@ -60,13 +60,12 @@ export default function Countdown() {
         <motion.div
           key={unit.label}
           whileHover={{ y: -3 }}
-          className="relative overflow-hidden rounded-2xl border border-gold/30 bg-emerald-dark/70 backdrop-blur-md px-2 py-3 sm:px-4 sm:py-4 shadow-gold"
+          className="glass-card flex flex-col items-center justify-center rounded-2xl px-2 py-3 sm:px-4 sm:py-4"
         >
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-gold-light/70 to-transparent" />
-          <span className="block font-serif text-2xl font-semibold text-gold-gradient sm:text-4xl tabular-nums">
+          <span className="font-serif text-2xl font-semibold text-gold-light sm:text-4xl tabular-nums">
             {String(unit.value).padStart(2, '0')}
           </span>
-          <span className="mt-1 block text-[9px] uppercase tracking-[0.22em] text-cream/70 sm:text-[11px]">
+          <span className="mt-1 text-[10px] uppercase tracking-[0.2em] text-cream/75 sm:text-xs">
             {unit.label}
           </span>
         </motion.div>

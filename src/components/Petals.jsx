@@ -2,18 +2,19 @@ import React, { useMemo } from 'react';
 import { motion } from 'framer-motion';
 
 /**
- * Floating Champagne-Gold & Blush Rose-Gold Petals Background
+ * Floating Golden & Rose-Gold Petals Background
+ * Renders lightweight animated SVG petals drifting gently down the viewport.
  */
 export default function Petals() {
   const petals = useMemo(() => {
     const items = [];
-    const count = 16;
+    const count = 18;
     for (let i = 0; i < count; i += 1) {
-      const left = ((i * 41 + 9) % 94) + 3;
-      const size = 9 + (i % 4) * 3.5;
-      const duration = 14 + (i % 6) * 2.8;
-      const delay = (i % 7) * 1.8;
-      const drift = i % 2 === 0 ? 40 : -40;
+      const left = ((i * 37 + 11) % 96) + 2;
+      const size = 10 + (i % 4) * 4;
+      const duration = 12 + (i % 6) * 2.5;
+      const delay = (i % 7) * 1.6;
+      const drift = i % 2 === 0 ? 45 : -45;
       const isRoseGold = i % 3 === 0;
       items.push({ id: i, left, size, duration, delay, drift, isRoseGold });
     }
@@ -22,7 +23,7 @@ export default function Petals() {
 
   return (
     <div
-      className="pointer-events-none fixed inset-0 z-20 overflow-hidden"
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
       aria-hidden="true"
     >
       {petals.map((petal) => (
@@ -36,8 +37,8 @@ export default function Petals() {
           }}
           animate={{
             y: ['0vh', '108vh'],
-            x: [0, petal.drift, -petal.drift * 0.5, petal.drift * 0.25],
-            opacity: [0, 0.45, 0.35, 0],
+            x: [0, petal.drift, -petal.drift * 0.5, petal.drift * 0.3],
+            opacity: [0, 0.55, 0.45, 0],
             rotate: [0, 180, 360],
           }}
           transition={{
@@ -57,12 +58,12 @@ export default function Petals() {
           <svg
             viewBox="0 0 24 32"
             fill="none"
-            className="w-full h-full drop-shadow-[0_0_5px_rgba(201,162,77,0.3)]"
+            className="w-full h-full drop-shadow-[0_0_6px_rgba(212,175,55,0.35)]"
           >
             <path
               d="M12 1C18.5 7 22 15 19.5 23C17.5 28.5 14 31 12 31C10 31 6.5 28.5 4.5 23C2 15 5.5 7 12 1Z"
               fill={petal.isRoseGold ? 'url(#rosePetalGrad)' : 'url(#goldPetalGrad)'}
-              fillOpacity="0.6"
+              fillOpacity="0.65"
             />
             <defs>
               <linearGradient
@@ -73,8 +74,8 @@ export default function Petals() {
                 y2="30"
                 gradientUnits="userSpaceOnUse"
               >
-                <stop stopColor="#F7E8BD" />
-                <stop offset="1" stopColor="#C9A24D" />
+                <stop stopColor="#F3DF99" />
+                <stop offset="1" stopColor="#D4AF37" />
               </linearGradient>
               <linearGradient
                 id="rosePetalGrad"
@@ -84,8 +85,8 @@ export default function Petals() {
                 y2="30"
                 gradientUnits="userSpaceOnUse"
               >
-                <stop stopColor="#EED5D0" />
-                <stop offset="1" stopColor="#D8A7A1" />
+                <stop stopColor="#EED2CD" />
+                <stop offset="1" stopColor="#D49B94" />
               </linearGradient>
             </defs>
           </svg>

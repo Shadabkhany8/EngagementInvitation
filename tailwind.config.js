@@ -5,26 +5,26 @@ export default {
     extend: {
       colors: {
         emerald: {
-          deep: '#092C22',
-          dark: '#051F18',
-          rich: '#0F3E31',
-          soft: '#1B5E4A',
+          deep: '#0B3D2E',
+          dark: '#06261C',
+          rich: '#11523E',
+          soft: '#1A6B52',
         },
         gold: {
-          DEFAULT: '#C9A24D',
-          light: '#F2DEAA',
-          bright: '#E6C77A',
-          dark: '#8F6B24',
+          DEFAULT: '#D4AF37',
+          light: '#F3DF99',
+          bright: '#E8C55A',
+          dark: '#A6831B',
         },
         cream: {
-          DEFAULT: '#FAF3E6',
-          warm: '#F2E5CF',
-          soft: '#FFFDF8',
+          DEFAULT: '#FDF6E3',
+          warm: '#F7EBD0',
+          soft: '#FFFBF0',
         },
         rosegold: {
-          DEFAULT: '#D8A7A1',
-          light: '#EED5D0',
-          deep: '#9E636A',
+          DEFAULT: '#D49B94',
+          light: '#EED2CD',
+          deep: '#B76E79',
         },
       },
       fontFamily: {
@@ -35,22 +35,19 @@ export default {
       },
       backgroundImage: {
         'emerald-radial':
-          'radial-gradient(ellipse at top center, #134B3B 0%, #092C22 48%, #041913 100%)',
-        'ivory-radial':
-          'radial-gradient(circle at top center, #FFFDF8 0%, #FAF3E6 55%, #F1E3CB 100%)',
+          'radial-gradient(circle at top center, #135A44 0%, #0B3D2E 45%, #06261C 100%)',
         'gold-shimmer':
-          'linear-gradient(135deg, #9C782B 0%, #C9A24D 30%, #F7E8BD 50%, #C9A24D 70%, #9C782B 100%)',
+          'linear-gradient(135deg, #A6831B 0%, #D4AF37 35%, #F6E5A8 50%, #D4AF37 65%, #A6831B 100%)',
       },
       boxShadow: {
-        gold: '0 8px 30px -6px rgba(201, 162, 77, 0.28)',
-        'gold-lg': '0 14px 44px -8px rgba(201, 162, 77, 0.42)',
-        glass: '0 20px 50px -12px rgba(3, 18, 13, 0.65)',
-        ivory: '0 24px 60px -18px rgba(9, 44, 34, 0.22)',
+        gold: '0 0 25px rgba(212, 175, 55, 0.25)',
+        'gold-lg': '0 10px 40px -10px rgba(212, 175, 55, 0.35)',
+        glass: '0 8px 32px 0 rgba(4, 24, 18, 0.45)',
       },
       animation: {
-        'spin-slow': 'spin 36s linear infinite',
-        'spin-reverse-slow': 'spin 48s linear infinite reverse',
-        'pulse-gold': 'pulseGold 3.4s ease-in-out infinite',
+        'spin-slow': 'spin 28s linear infinite',
+        'spin-reverse-slow': 'spin 36s linear infinite reverse',
+        'pulse-gold': 'pulseGold 3s ease-in-out infinite',
       },
       keyframes: {
         pulseGold: {
