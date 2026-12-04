@@ -8,8 +8,6 @@ import Hero from './components/Hero';
 import SaveTheDate from './components/SaveTheDate';
 import OurStory from './components/OurStory';
 import Venue from './components/Venue';
-import Gallery from './components/Gallery';
-import RSVP from './components/RSVP';
 import Footer from './components/Footer';
 
 /**
@@ -219,8 +217,6 @@ export default function App() {
         <SaveTheDate />
         <OurStory />
         <Venue />
-        <Gallery />
-        <RSVP />
       </main>
 
       <Footer />

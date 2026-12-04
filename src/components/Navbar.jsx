@@ -61,13 +61,13 @@ export default function Navbar() {
           ))}
         </nav>
 
-        {/* Desktop Quick RSVP CTA */}
+        {/* Desktop Quick Save the Date CTA */}
         <div className="hidden md:block">
           <a
-            href="#rsvp"
+            href="#date"
             className="rounded-full border border-gold/60 bg-gold/15 px-5 py-2 text-xs font-medium uppercase tracking-[0.18em] text-gold-light transition-all hover:bg-gold hover:text-emerald-dark hover:shadow-gold"
           >
-            RSVP
+            Save the Date
           </a>
         </div>
 

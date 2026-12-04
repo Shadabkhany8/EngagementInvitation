@@ -17,15 +17,13 @@ A modern, single-page **Engagement (Sagai / Ring Ceremony)** invitation website 
 - **Save the Date** with large `29 December` showcase, highlighted calendar card, and one-click `.ics` calendar download
 - **Our Story Timeline** with 4 editable milestones (First Meet, First Conversation, The Proposal, Engagement)
 - **Venue & Map** featuring Green Oasis Farm details, dress code, embedded Google Map, and Get Directions link
-- **Masonry Gallery** with hover zoom and full keyboard-accessible lightbox
-- **RSVP Form** with validation, celebratory confetti burst, and confirmation toast
 - **Extras:** Floating golden petals, golden ring loading screen, sticky transparent-to-solid navbar, mobile drawer, and optional ambient sound toggle
 
 ---
 
 ## Editing Content
 
-All text, dates, venue address, Google Maps links, story milestones, gallery photo URLs, and blessings are centralized in:
+All text, dates, venue address, Google Maps links, story milestones, and blessings are centralized in:
 
 ```text
 src/data/content.js

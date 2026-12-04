@@ -3,7 +3,7 @@
  * ENGAGEMENT INVITATION CONTENT CONFIGURATION
  * ----------------------------------------------------------------------------
  * Edit this single file to customize names, dates, venue details, story
- * milestones, gallery photos, RSVP text, and blessings.
+ * milestones, and blessings.
  * ============================================================================
  */
 
@@ -111,71 +111,6 @@ export const INVITATION_CONTENT = {
     directionsLabel: 'Get Directions',
   },
 
-  gallery: {
-    eyebrow: 'Cherished Moments',
-    heading: 'Engagement Gallery',
-    subtitle:
-      'A curated collection of timeless aesthetics leading up to our Ring Ceremony.',
-    photos: [
-      {
-        id: 1,
-        src: 'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=900&q=80',
-        alt: 'Gold engagement rings resting on delicate florals',
-        caption: 'Two rings, one sacred promise',
-        aspect: 'tall',
-      },
-      {
-        id: 2,
-        src: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80',
-        alt: 'Couple holding hands in golden hour light',
-        caption: 'Walking hand in hand into a new chapter',
-        aspect: 'square',
-      },
-      {
-        id: 3,
-        src: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=80',
-        alt: 'Candlelit floral garden table setting with gold accents',
-        caption: 'Warm lantern light & emerald blooms',
-        aspect: 'wide',
-      },
-      {
-        id: 4,
-        src: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=900&q=80',
-        alt: 'Traditional South Asian floral decor and celebration lights',
-        caption: 'Evening magic for our Sagai celebration',
-        aspect: 'tall',
-      },
-      {
-        id: 5,
-        src: 'https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=900&q=80',
-        alt: 'Romantic engagement portrait in soft sunset glow',
-        caption: 'Moments filled with gratitude and joy',
-        aspect: 'square',
-      },
-      {
-        id: 6,
-        src: 'https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&w=900&q=80',
-        alt: 'Golden sparklers and floral celebration arch',
-        caption: 'Under the stars at Green Oasis Farm',
-        aspect: 'wide',
-      },
-    ],
-  },
-
-  rsvp: {
-    eyebrow: 'Kindly Respond',
-    heading: 'RSVP for Our Engagement',
-    subtitle:
-      'Please let us know if you will be joining our Ring Ceremony so we can welcome you warmly.',
-    deadlineNote: 'Kindly RSVP by 20th December',
-    submitLabel: 'Confirm RSVP',
-    successTitle: 'JazakAllah Khair! RSVP Received',
-    successMessageYes:
-      'We are overjoyed that you will celebrate our Engagement at Green Oasis Farm on 29th December!',
-    successMessageNo:
-      'Thank you for your warm wishes and duas. You will be dearly missed at our Ring Ceremony.',
-  },
-
   footer: {
     headline: "We can't wait to celebrate our engagement with you, In Sha Allah",
     duaArabic: 'بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ',
@@ -197,7 +132,5 @@ export const INVITATION_CONTENT = {
     { label: 'Date', href: '#date' },
     { label: 'Story', href: '#story' },
     { label: 'Venue', href: '#venue' },
-    { label: 'Gallery', href: '#gallery' },
-    { label: 'RSVP', href: '#rsvp' },
   ],
 };
