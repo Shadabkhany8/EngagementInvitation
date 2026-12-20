@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import * as THREE from 'three';
 import { INVITATION_CONTENT as content } from '../data/content';
-import { BotanicalCornerFlourish } from './FloralBotanicals';
+import { BotanicalCornerFlourish, CenterRoseWatermark, EditorialFlourish } from './FloralBotanicals';
 
 const INTRO_BG_VERTEX = `
   varying vec2 vUv;
@@ -30,23 +30,25 @@ const INTRO_BG_FRAGMENT = `
     vec2 uv = (vUv - 0.5) * aspect;
     float dist = length(uv);
 
-    // Light pastel blush-ivory silk background right from t = 0
-    float silk = silkRipple(uv * 1.25, uTime);
-    vec3 softCore = vec3(0.992, 0.968, 0.952);
-    vec3 softMid = mix(vec3(0.958, 0.902, 0.882), vec3(0.946, 0.890, 0.850), silk);
-    vec3 softEdge = vec3(0.910, 0.842, 0.818);
+    // Exact App UI theme: ivory-canvas, blush-silk, champagne-glow & sage-whisper
+    float silk = silkRipple(uv * 1.2, uTime);
+    vec3 ivoryBase = vec3(0.985, 0.958, 0.942);
+    vec3 blushSilk = vec3(0.955, 0.895, 0.875);
+    vec3 champagneGlow = vec3(0.945, 0.885, 0.805);
+    vec3 sageWhisper = vec3(0.910, 0.932, 0.915);
 
-    vec3 baseBg = mix(softCore, softMid, smoothstep(0.0, 0.58, dist));
-    baseBg = mix(baseBg, softEdge, smoothstep(0.58, 1.2, dist));
+    vec3 baseBg = mix(ivoryBase, blushSilk, smoothstep(0.15, 0.85, silk));
+    baseBg = mix(baseBg, champagneGlow, 0.32 * smoothstep(0.4, 0.95, silk));
+    baseBg = mix(baseBg, sageWhisper, 0.16 * smoothstep(0.25, 0.9, sin(uv.x * 1.6 - uv.y * 1.3 + uTime * 0.3) * 0.5 + 0.5));
 
     // Volumetric rotating golden sunbeams when spotlight illuminates
     float angle = atan(uv.y, uv.x);
-    float rays = 0.5 + 0.5 * sin(angle * 10.0 + uTime * 0.42) * cos(angle * 6.0 - uTime * 0.28);
+    float rays = 0.5 + 0.5 * sin(angle * 10.0 + uTime * 0.45) * cos(angle * 6.0 - uTime * 0.3);
     float centerBloom = exp(-dist * 2.2) * uLightOn;
 
     vec3 warmSun = vec3(1.0, 0.94, 0.82);
-    vec3 finalCol = mix(baseBg, vec3(1.0, 0.986, 0.968), centerBloom * 0.55);
-    finalCol += warmSun * (centerBloom * 0.16 + rays * exp(-dist * 1.6) * 0.09 * uLightOn);
+    vec3 finalCol = mix(baseBg, vec3(1.0, 0.986, 0.968), centerBloom * 0.5);
+    finalCol += warmSun * (centerBloom * 0.15 + rays * exp(-dist * 1.6) * 0.08 * uLightOn);
 
     gl_FragColor = vec4(finalCol, 1.0);
   }
@@ -497,7 +499,7 @@ export default function WebGLIntro({ onComplete }) {
     };
 
     const clock = new THREE.Clock();
-    const TOTAL_DURATION = 20.0;
+    const TOTAL_DURATION = 12.0;
 
     const animate = () => {
       frameId = requestAnimationFrame(animate);
@@ -507,19 +509,19 @@ export default function WebGLIntro({ onComplete }) {
       dustUniforms.uTime.value = t;
       burstUniforms.uTime.value = t;
 
-      // ACT 1 (0.0s - 5.4s): Start directly with Left & Right Rings gliding in
-      if (t < 5.4) {
+      // ACT 1 (0.0s - 2.8s): Start directly with Left & Right Rings gliding in quickly
+      if (t < 2.8) {
         setStageSafe('rings');
       }
 
-      const approach = easeOutCubic(t / 5.4);
+      const approach = easeOutCubic(t / 2.8);
       const meetX = 0.43;
 
       leftRing.position.x = -metrics.spreadX + (metrics.spreadX - meetX) * approach;
       rightRing.position.x = metrics.spreadX - (metrics.spreadX - meetX) * approach;
 
-      leftRing.rotation.set(0.35, 0.42 + (1 - approach) * Math.PI * 2.0, -0.2);
-      rightRing.rotation.set(-0.3, -0.45 - (1 - approach) * Math.PI * 2.0, 0.22);
+      leftRing.rotation.set(0.35, 0.42 + (1 - approach) * Math.PI * 1.6, -0.2);
+      rightRing.rotation.set(-0.3, -0.45 - (1 - approach) * Math.PI * 1.6, 0.22);
 
       // Update gentle 3D floating blossom flowers throughout the intro
       for (let i = 0; i < flowerCount; i += 1) {
@@ -539,16 +541,16 @@ export default function WebGLIntro({ onComplete }) {
       }
       flowerMesh.instanceMatrix.needsUpdate = true;
 
-      // ACT 2 (5.3s - 7.4s): Both meet in center + Dual Shockwaves + Camera push-in
-      if (t >= 5.3 && t < 7.6) {
-        if (t < 7.0) setStageSafe('meet');
-        const p1 = (t - 5.3) / 1.8;
-        shockwave1.scale.setScalar(1 + p1 * 4.0);
+      // ACT 2 (2.75s - 4.1s): Both meet in center + Dual Shockwaves + Camera push-in
+      if (t >= 2.75 && t < 4.35) {
+        if (t < 3.9) setStageSafe('meet');
+        const p1 = (t - 2.75) / 1.3;
+        shockwave1.scale.setScalar(1 + p1 * 3.8);
         waveMat1.opacity = Math.max(0, (1 - p1) * 0.78);
 
-        if (t >= 5.65) {
-          const p2 = (t - 5.65) / 1.8;
-          shockwave2.scale.setScalar(1 + p2 * 3.4);
+        if (t >= 3.0) {
+          const p2 = (t - 3.0) / 1.3;
+          shockwave2.scale.setScalar(1 + p2 * 3.2);
           waveMat2.opacity = Math.max(0, (1 - p2) * 0.65);
         }
       } else {
@@ -556,57 +558,57 @@ export default function WebGLIntro({ onComplete }) {
         waveMat2.opacity = 0;
       }
 
-      const camZoom = easeInOutCubic((t - 4.0) / 3.4);
+      const camZoom = easeInOutCubic((t - 2.0) / 2.1);
       camera.position.z = metrics.baseZ - camZoom * metrics.zoomDelta;
 
-      // ACT 3 (7.0s - 9.2s): Golden Sunlight Turns On!
-      const lightProg = easeInOutCubic((t - 7.0) / 1.9);
+      // ACT 3 (3.9s - 5.2s): Golden Sunlight Turns On!
+      const lightProg = easeInOutCubic((t - 3.9) / 1.2);
       bgUniforms.uLightOn.value = lightProg;
       ambient.intensity = 1.35 + lightProg * 0.45;
       keyLight.intensity = 2.8 + lightProg * 1.2;
       centerSpot.intensity = 0.8 + lightProg * 7.5;
 
-      if (t >= 7.0 && t < 9.0) {
+      if (t >= 3.9 && t < 5.1) {
         setStageSafe('light');
       }
 
       haloMat1.opacity = lightProg * 0.48;
       haloMat2.opacity = lightProg * 0.4;
-      halo1.rotation.z = t * 0.25;
-      halo2.rotation.z = -t * 0.2;
+      halo1.rotation.z = t * 0.35;
+      halo2.rotation.z = -t * 0.28;
 
-      const liftProg = easeInOutCubic((t - 8.2) / 2.2);
+      const liftProg = easeInOutCubic((t - 4.6) / 1.4);
       stageGroup.position.y = liftProg * metrics.liftY;
-      stageGroup.rotation.y = Math.sin(Math.max(0, t - 5.4) * 0.55) * 0.25;
-      diamond.rotation.y = t * 1.35;
+      stageGroup.rotation.y = Math.sin(Math.max(0, t - 2.8) * 0.75) * 0.25;
+      diamond.rotation.y = t * 1.5;
 
-      // ACT 4 (9.0s+): Grand Celebration Burst (Sparkles + 3D Petals)
-      if (t >= 9.0) {
-        if (t < 11.4) setStageSafe('celebration');
-        const burstAge = t - 9.0;
+      // ACT 4 (5.0s+): Grand Celebration Burst (Sparkles + 3D Petals)
+      if (t >= 5.0) {
+        if (t < 6.6) setStageSafe('celebration');
+        const burstAge = t - 5.0;
         const posAttr = burstGeo.attributes.position;
         for (let i = 0; i < burstCount; i += 1) {
           const v = burstVel[i];
-          const px = posAttr.getX(i) + v.vx * delta * 0.55;
-          const py = posAttr.getY(i) + (v.vy - burstAge * 0.52) * delta * 0.55;
-          const pz = posAttr.getZ(i) + v.vz * delta * 0.55;
+          const px = posAttr.getX(i) + v.vx * delta * 0.7;
+          const py = posAttr.getY(i) + (v.vy - burstAge * 0.65) * delta * 0.7;
+          const pz = posAttr.getZ(i) + v.vz * delta * 0.7;
           posAttr.setXYZ(i, px, py, pz);
-          v.vx *= 0.992;
-          v.vz *= 0.992;
+          v.vx *= 0.99;
+          v.vz *= 0.99;
         }
         posAttr.needsUpdate = true;
-        burstUniforms.uAlpha.value = Math.max(0.2, Math.min(0.95, 1.05 - burstAge * 0.08));
+        burstUniforms.uAlpha.value = Math.max(0.2, Math.min(0.95, 1.05 - burstAge * 0.12));
 
-        petalMat.opacity = Math.max(0.25, Math.min(0.85, 1.05 - burstAge * 0.07));
+        petalMat.opacity = Math.max(0.25, Math.min(0.85, 1.05 - burstAge * 0.1));
         for (let i = 0; i < petalCount; i += 1) {
           const ps = petalStates[i];
-          ps.x += ps.vx * delta * 0.45;
-          ps.y += (ps.vy - burstAge * 0.68) * delta * 0.45;
-          ps.z += ps.vz * delta * 0.45;
-          ps.vx *= 0.992;
-          ps.vz *= 0.992;
+          ps.x += ps.vx * delta * 0.58;
+          ps.y += (ps.vy - burstAge * 0.85) * delta * 0.58;
+          ps.z += ps.vz * delta * 0.58;
+          ps.vx *= 0.99;
+          ps.vz *= 0.99;
           dummy.position.set(ps.x, ps.y, ps.z);
-          dummy.rotation.set(ps.rx + t * 1.1, ps.ry + t * 0.9, ps.rz + t * 0.7);
+          dummy.rotation.set(ps.rx + t * 1.3, ps.ry + t * 1.1, ps.rz + t * 0.8);
           dummy.scale.setScalar(ps.scale);
           dummy.updateMatrix();
           petalMesh.setMatrixAt(i, dummy.matrix);
@@ -614,8 +616,8 @@ export default function WebGLIntro({ onComplete }) {
         petalMesh.instanceMatrix.needsUpdate = true;
       }
 
-      // ACT 5 (11.4s - 20.0s): Couple Name Display & Venue Reveal
-      if (t >= 11.4) {
+      // ACT 5 (6.6s - 12.0s): Couple Name Display & Venue Reveal
+      if (t >= 6.6) {
         setStageSafe('names');
       }
 
@@ -675,14 +677,21 @@ export default function WebGLIntro({ onComplete }) {
       aria-modal="true"
       aria-label={content.loaderLabel}
     >
-      {/* Fullscreen Light-Theme 20-Second WebGL Cinema Canvas */}
+      {/* Fullscreen Light-Theme 12-Second WebGL Cinema Canvas */}
       <div ref={canvasRef} className="absolute inset-0 h-full w-full" />
+
+      {/* App UI Matching Botanical Lattice & Faint Center Rose Watermark */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-10 botanical-lattice opacity-60"
+      />
+      <CenterRoseWatermark className="pointer-events-none fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-64 sm:w-80 opacity-45" />
 
       {/* Botanical Corner Flowers (Responsive for Mobile & Desktop) */}
       <motion.div
         initial={{ opacity: 0, scale: 0.9 }}
-        animate={{ opacity: 0.9, scale: 1 }}
-        transition={{ duration: 1.2 }}
+        animate={{ opacity: 0.92, scale: 1 }}
+        transition={{ duration: 0.9 }}
         className="pointer-events-none fixed inset-0 z-10 overflow-hidden"
       >
         <BotanicalCornerFlourish className="absolute -top-2 -left-2 w-28 sm:w-44" />
@@ -706,10 +715,10 @@ export default function WebGLIntro({ onComplete }) {
           {stage === 'celebration' && (
             <motion.div
               key="celebration-caption"
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8, transition: { duration: 0.45 } }}
-              transition={{ duration: 0.7 }}
+              exit={{ opacity: 0, y: -8, transition: { duration: 0.35 } }}
+              transition={{ duration: 0.55 }}
               className="pb-6 sm:pb-8"
             >
               <p className="font-serif italic text-2xl sm:text-3xl text-mauve-deep">
@@ -724,13 +733,15 @@ export default function WebGLIntro({ onComplete }) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.6 }}
               className="max-w-xs sm:max-w-2xl"
             >
+              <EditorialFlourish className="mb-2.5" />
+
               <motion.p
                 initial={{ opacity: 0, letterSpacing: '0.15em' }}
                 animate={{ opacity: 1, letterSpacing: '0.24em' }}
-                transition={{ delay: 0.2, duration: 0.9 }}
+                transition={{ delay: 0.1, duration: 0.7 }}
                 className="font-display text-[11px] sm:text-sm uppercase text-ink-soft"
               >
                 {content.event.title}
@@ -738,9 +749,9 @@ export default function WebGLIntro({ onComplete }) {
 
               <h1 className="mt-2.5 sm:mt-3 font-serif italic font-semibold text-3xl sm:text-6xl leading-tight text-antique-gradient drop-shadow-sm">
                 <motion.span
-                  initial={{ opacity: 0, x: -36 }}
+                  initial={{ opacity: 0, x: -28 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.45, duration: 1.0, ease: 'easeOut' }}
+                  transition={{ delay: 0.28, duration: 0.75, ease: 'easeOut' }}
                   className="inline-block"
                 >
                   {content.couple.bride}
@@ -748,15 +759,15 @@ export default function WebGLIntro({ onComplete }) {
                 <motion.span
                   initial={{ opacity: 0, scale: 0.6 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 1.1, duration: 0.7 }}
+                  transition={{ delay: 0.72, duration: 0.5 }}
                   className="inline-block font-serif italic text-mauve-deep mx-1"
                 >
                   &amp;
                 </motion.span>{' '}
                 <motion.span
-                  initial={{ opacity: 0, x: 36 }}
+                  initial={{ opacity: 0, x: 28 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 1.5, duration: 1.0, ease: 'easeOut' }}
+                  transition={{ delay: 0.98, duration: 0.75, ease: 'easeOut' }}
                   className="inline-block"
                 >
                   {content.couple.groom}
@@ -764,10 +775,10 @@ export default function WebGLIntro({ onComplete }) {
               </h1>
 
               <motion.div
-                initial={{ opacity: 0, y: 12 }}
+                initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 2.35, duration: 0.9 }}
-                className="mt-4 space-y-1"
+                transition={{ delay: 1.5, duration: 0.75 }}
+                className="mt-3.5 space-y-1"
               >
                 <p className="font-display text-xs sm:text-sm uppercase tracking-[0.24em] text-ink">
                   {content.event.fullDateDisplay} • {content.event.timeDisplay}
@@ -776,17 +787,19 @@ export default function WebGLIntro({ onComplete }) {
                   {content.venue.name}
                 </p>
               </motion.div>
+
+              <EditorialFlourish className="mt-3" />
             </motion.div>
           )}
         </AnimatePresence>
       </div>
 
-      {/* Subtle 20-Second Cinema Progress Bar */}
+      {/* Subtle 12-Second Cinema Progress Bar */}
       <div className="pointer-events-none fixed bottom-0 left-0 right-0 z-20 h-1 bg-mauve/20">
         <motion.div
           initial={{ scaleX: 0 }}
           animate={{ scaleX: 1 }}
-          transition={{ duration: 20, ease: 'linear' }}
+          transition={{ duration: 12, ease: 'linear' }}
           style={{ transformOrigin: 'left' }}
           className="h-full w-full bg-gradient-to-r from-[#C89B54] via-[#D5938B] to-[#8E6760]"
         />
