@@ -671,7 +671,12 @@ export default function WebGLIntro({ onComplete }) {
     <motion.div
       key="webgl-movie-intro"
       initial={{ opacity: 1 }}
-      exit={{ opacity: 0, transition: { duration: 1.0, ease: 'easeInOut' } }}
+      exit={{
+        opacity: 0,
+        scale: 1.03,
+        filter: 'blur(6px)',
+        transition: { duration: 1.05, ease: [0.22, 1, 0.36, 1] },
+      }}
       className="fixed inset-0 z-50 overflow-hidden bg-ivory-canvas"
       role="dialog"
       aria-modal="true"

@@ -15,7 +15,7 @@ import {
  * Features real 3D WebGL interlocking rings + diamond, fine-art botanical corners,
  * balanced above-the-fold framing, and live countdown.
  */
-export default function Hero() {
+export default function Hero({ isVisible = true }) {
   const cardRef = useRef(null);
 
   // Smooth spring 3D tilt for the invitation card
@@ -46,9 +46,9 @@ export default function Hero() {
     >
       {/* Bismillah Header with Clean Clearance */}
       <motion.div
-        initial={{ opacity: 0, y: -12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.75 }}
+        initial={{ opacity: 0, y: -14 }}
+        animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: -14 }}
+        transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
         className="relative z-20 mb-5 sm:mb-7 text-center px-3"
       >
         <p className="font-arabic text-xl sm:text-2xl text-mauve-deep drop-shadow-sm" dir="rtl" lang="ar">
@@ -64,9 +64,13 @@ export default function Hero() {
         ref={cardRef}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        initial={{ opacity: 0, y: 20, scale: 0.98 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 0.85, ease: 'easeOut' }}
+        initial={{ opacity: 0, y: 28, scale: 0.96 }}
+        animate={
+          isVisible
+            ? { opacity: 1, y: 0, scale: 1 }
+            : { opacity: 0, y: 28, scale: 0.96 }
+        }
+        transition={{ duration: 1.05, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
         style={{
           perspective: 1100,
           rotateX,
@@ -172,9 +176,9 @@ export default function Hero() {
 
       {/* Live Countdown Below Arch Card */}
       <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.75, delay: 0.35 }}
+        initial={{ opacity: 0, y: 20 }}
+        animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+        transition={{ duration: 0.9, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
         className="relative z-10 mt-8 w-full max-w-md"
       >
         <Countdown />
@@ -185,8 +189,8 @@ export default function Hero() {
         href="#date"
         aria-label="Scroll down to Save the Date"
         initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.8 }}
+        animate={isVisible ? { opacity: 1 } : { opacity: 0 }}
+        transition={{ duration: 0.8, delay: 0.85 }}
         className="relative z-10 mt-7 inline-flex flex-col items-center gap-1.5 text-xs uppercase tracking-[0.25em] text-mauve-deep transition hover:text-ink"
       >
         <span>{scrollLabel}</span>

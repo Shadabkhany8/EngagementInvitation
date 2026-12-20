@@ -198,18 +198,36 @@ export default function App() {
       {/* Full-Viewport Interactive WebGL Silk Shader & 3D Bokeh Particles */}
       <WebGLBackdrop />
 
-      {/* Top Sticky Transparent -> Solid Navigation */}
-      <Navbar />
+      {/* Main Invitation UI — Smoothly Revealed When Intro Completes */}
+      <motion.div
+        initial={{ opacity: 0, y: 20, scale: 0.985 }}
+        animate={
+          showIntro
+            ? { opacity: 0, y: 20, scale: 0.985 }
+            : {
+                opacity: 1,
+                y: 0,
+                scale: 1,
+                transition: { duration: 1.15, ease: [0.22, 1, 0.36, 1] },
+              }
+        }
+        style={{ pointerEvents: showIntro ? 'none' : 'auto' }}
+      >
+        {/* Top Sticky Transparent -> Solid Navigation */}
+        <Navbar />
 
-      {/* Main Invitation Sections in Order */}
-      <main className="relative z-10">
-        <Hero />
-        <SaveTheDate />
-        <Venue />
-      </main>
+        {/* Main Invitation Sections in Order */}
+        <main className="relative z-10">
+          <Hero isVisible={!showIntro} />
+          <SaveTheDate />
+          <Venue />
+        </main>
+      </motion.div>
 
-      {!showIntro && <FloatingControls onReplayIntro={handleReplayIntro} />}
-      {!showIntro && <MusicToggle />}
+      <AnimatePresence>
+        {!showIntro && <FloatingControls onReplayIntro={handleReplayIntro} />}
+      </AnimatePresence>
+      <AnimatePresence>{!showIntro && <MusicToggle />}</AnimatePresence>
     </div>
   );
 }
