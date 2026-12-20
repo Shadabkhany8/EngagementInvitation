@@ -1,57 +1,13 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { FaMusic, FaVolumeMute } from 'react-icons/fa';
+import { FaFilm, FaMusic, FaVolumeMute } from 'react-icons/fa';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import WebGLBackdrop from './components/WebGLBackdrop';
+import WebGLIntro from './components/WebGLIntro';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import SaveTheDate from './components/SaveTheDate';
 import Venue from './components/Venue';
-
-/**
- * Blush & Antique Gold Ring Page Loader
- */
-function GoldenLoader() {
-  const { content } = useLanguage();
-
-  return (
-    <motion.div
-      key="loader"
-      initial={{ opacity: 1 }}
-      exit={{ opacity: 0, transition: { duration: 0.7, ease: 'easeInOut' } }}
-      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-ivory-canvas botanical-lattice"
-      aria-label="Loading engagement invitation"
-    >
-      <div className="relative flex items-center justify-center w-32 h-32">
-        <motion.div
-          animate={{ rotate: 360 }}
-          transition={{ repeat: Infinity, duration: 2.6, ease: 'linear' }}
-          className="absolute inset-0 rounded-full border-2 border-mauve/25 border-t-mauve-deep border-r-gold"
-        />
-        <motion.div
-          animate={{ rotate: -360 }}
-          transition={{ repeat: Infinity, duration: 3.6, ease: 'linear' }}
-          className="absolute inset-3 rounded-full border border-sage/25 border-b-sage"
-        />
-        <span className="font-serif text-2xl font-semibold uppercase tracking-[0.14em] text-antique-gradient">
-          {content.couple.monogram}
-        </span>
-      </div>
-      <motion.p
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.2 }}
-        className="mt-5 font-arabic text-xl text-mauve-deep"
-        dir="rtl"
-      >
-        {content.bismillah}
-      </motion.p>
-      <p className="mt-1 text-xs uppercase tracking-[0.28em] text-ink-muted">
-        {content.loaderLabel}
-      </p>
-    </motion.div>
-  );
-}
 
 /**
  * Floating Ambient Music Toggle
@@ -161,44 +117,87 @@ function MusicToggle() {
   if (!content.music.enabled) return null;
 
   return (
+    <div className="fixed bottom-5 right-5 z-40 flex items-center gap-2.5">
+      <motion.button
+        type="button"
+        onClick={toggleMusic}
+        initial={{ opacity: 0, scale: 0.8 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ delay: 0.4 }}
+        whileHover={{ scale: 1.06 }}
+        whileTap={{ scale: 0.95 }}
+        aria-label={isPlaying ? content.music.ariaMute : content.music.ariaPlay}
+        title={isPlaying ? content.music.ariaMute : content.music.ariaPlay}
+        className="flex items-center gap-2 rounded-full ivory-card px-3.5 py-2 text-xs font-medium text-ink shadow-soft transition hover:border-mauve-deep/60"
+      >
+        <span
+          className={`flex h-7 w-7 items-center justify-center rounded-full ${
+            isPlaying ? 'bg-mauve-deep text-ivory-paper animate-pulse' : 'bg-mauve/20 text-mauve-deep'
+          }`}
+        >
+          {isPlaying ? <FaMusic className="text-xs" /> : <FaVolumeMute className="text-xs" />}
+        </span>
+        <span className="hidden sm:inline tracking-wide">
+          {isPlaying ? content.music.soundOn : content.music.soundOff}
+        </span>
+      </motion.button>
+    </div>
+  );
+}
+
+function FloatingControls({ onReplayIntro }) {
+  const { content } = useLanguage();
+
+  return (
     <motion.button
       type="button"
-      onClick={toggleMusic}
+      onClick={onReplayIntro}
       initial={{ opacity: 0, scale: 0.8 }}
       animate={{ opacity: 1, scale: 1 }}
-      transition={{ delay: 1.2 }}
+      transition={{ delay: 0.45 }}
       whileHover={{ scale: 1.06 }}
       whileTap={{ scale: 0.95 }}
-      aria-label={isPlaying ? content.music.ariaMute : content.music.ariaPlay}
-      title={isPlaying ? content.music.ariaMute : content.music.ariaPlay}
-      className="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 rounded-full ivory-card px-4 py-2.5 text-xs font-medium text-ink shadow-soft transition hover:border-mauve-deep/60"
+      aria-label={content.replayIntro}
+      title={content.replayIntro}
+      className="fixed bottom-5 left-5 z-40 flex items-center gap-2 rounded-full ivory-card px-3.5 py-2 text-xs font-medium text-ink shadow-soft transition hover:border-mauve-deep/60"
     >
-      <span
-        className={`flex h-7 w-7 items-center justify-center rounded-full ${
-          isPlaying ? 'bg-mauve-deep text-ivory-paper animate-pulse' : 'bg-mauve/20 text-mauve-deep'
-        }`}
-      >
-        {isPlaying ? <FaMusic className="text-xs" /> : <FaVolumeMute className="text-xs" />}
+      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-mauve/20 text-mauve-deep">
+        <FaFilm className="text-xs" />
       </span>
-      <span className="hidden sm:inline tracking-wide">
-        {isPlaying ? content.music.soundOn : content.music.soundOff}
-      </span>
+      <span className="hidden sm:inline tracking-wide">{content.replayIntro}</span>
     </motion.button>
   );
 }
 
 export default function App() {
-  const [loading, setLoading] = useState(true);
+  const [showIntro, setShowIntro] = useState(true);
+  const [introRunKey, setIntroRunKey] = useState(0);
+
+  const handleCompleteIntro = useCallback(() => {
+    setShowIntro(false);
+  }, []);
+
+  const handleReplayIntro = useCallback(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setIntroRunKey((prev) => prev + 1);
+    setShowIntro(true);
+  }, []);
 
   useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 1150);
-    return () => clearTimeout(timer);
-  }, []);
+    document.body.style.overflow = showIntro ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [showIntro]);
 
   return (
     <LanguageProvider>
       <div className="relative min-h-screen bg-ivory-canvas text-ink selection:bg-mauve/25 selection:text-ink">
-        <AnimatePresence>{loading && <GoldenLoader />}</AnimatePresence>
+        <AnimatePresence>
+          {showIntro && (
+            <WebGLIntro key={introRunKey} onComplete={handleCompleteIntro} />
+          )}
+        </AnimatePresence>
 
         {/* Full-Viewport Interactive WebGL Silk Shader & 3D Bokeh Particles */}
         <WebGLBackdrop />
@@ -213,7 +212,8 @@ export default function App() {
           <Venue />
         </main>
 
-        <MusicToggle />
+        {!showIntro && <FloatingControls onReplayIntro={handleReplayIntro} />}
+        {!showIntro && <MusicToggle />}
       </div>
     </LanguageProvider>
   );

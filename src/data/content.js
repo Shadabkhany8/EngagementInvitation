@@ -26,6 +26,9 @@ export const TRANSLATIONS = {
     loaderLabel: 'Engagement Invitation',
     scrollLabel: 'Scroll',
     navCta: 'Save the Date',
+    skipIntro: 'Skip Intro',
+    replayIntro: 'Replay Intro',
+    introSubtitle: 'Two hearts, one promise',
 
     couple: {
       bride: 'Mehvish Khan',
@@ -112,6 +115,9 @@ export const TRANSLATIONS = {
     loaderLabel: 'सगाई का दावतनामा',
     scrollLabel: 'नीचे देखें',
     navCta: 'तारीख़ सेव करें',
+    skipIntro: 'आगे बढ़ें',
+    replayIntro: 'इंट्रो फिर देखें',
+    introSubtitle: 'दो दिल, एक वादा',
 
     couple: {
       bride: 'मेहविश ख़ान',
