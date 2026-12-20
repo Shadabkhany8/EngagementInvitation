@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { FaMusic, FaVolumeMute } from 'react-icons/fa';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
-import Petals from './components/Petals';
+import WebGLBackdrop from './components/WebGLBackdrop';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import SaveTheDate from './components/SaveTheDate';
@@ -202,8 +202,8 @@ export default function App() {
       <div className="relative min-h-screen bg-ivory-canvas text-ink selection:bg-mauve/25 selection:text-ink">
         <AnimatePresence>{loading && <GoldenLoader />}</AnimatePresence>
 
-        {/* Ambient Floating Blush & Ivory Petals */}
-        <Petals />
+        {/* Full-Viewport Interactive WebGL Silk Shader & 3D Bokeh Particles */}
+        <WebGLBackdrop />
 
         {/* Top Sticky Transparent -> Solid Navigation */}
         <Navbar />

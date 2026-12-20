@@ -81,7 +81,7 @@ export default function SaveTheDate() {
   return (
     <section
       id="date"
-      className="relative overflow-hidden bg-gradient-to-b from-ivory-blush via-ivory-canvas to-ivory-blush py-20 sm:py-28 px-4 sm:px-6"
+      className="relative overflow-hidden bg-ivory-blush/40 backdrop-blur-[1px] py-20 sm:py-28 px-4 sm:px-6"
     >
       <div className="pointer-events-none absolute inset-0 botanical-lattice opacity-55" aria-hidden="true" />
 

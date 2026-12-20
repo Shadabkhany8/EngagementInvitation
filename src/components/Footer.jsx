@@ -13,7 +13,7 @@ export default function Footer() {
   const { couple, event, footer, venue } = content;
 
   return (
-    <footer className="relative overflow-hidden border-t border-mauve/30 bg-ivory-canvas pt-16 pb-12 px-4 sm:px-6 text-center">
+    <footer className="relative overflow-hidden border-t border-mauve/30 bg-ivory-canvas/55 backdrop-blur-sm pt-16 pb-12 px-4 sm:px-6 text-center">
       <div className="pointer-events-none absolute inset-0 botanical-lattice opacity-40" aria-hidden="true" />
 
       <motion.div

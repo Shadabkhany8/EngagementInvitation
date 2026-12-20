@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { HiMenuAlt3, HiX } from 'react-icons/hi';
-import { GiRing } from 'react-icons/gi';
+import { GiDiamondRing } from 'react-icons/gi';
 import { useLanguage } from '../context/LanguageContext';
 
 /**
@@ -80,8 +80,8 @@ export default function Navbar() {
           href="#home"
           className="group flex items-center gap-2.5 text-ink focus:outline-none"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-full border border-mauve/55 bg-ivory-paper/80 text-mauve-deep transition-transform duration-300 group-hover:scale-105 group-hover:border-mauve-deep">
-            <GiRing className="text-lg" />
+          <span className="flex h-9 w-9 items-center justify-center rounded-full border border-mauve/55 bg-ivory-paper/85 text-mauve-deep shadow-sm transition-transform duration-300 group-hover:scale-105 group-hover:border-mauve-deep">
+            <GiDiamondRing className="text-lg" />
           </span>
           <span className="font-serif text-xl sm:text-2xl font-semibold uppercase tracking-[0.16em] text-antique-gradient leading-none">
             {content.couple.monogram}

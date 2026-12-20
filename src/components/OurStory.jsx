@@ -23,7 +23,7 @@ export default function OurStory() {
   return (
     <section
       id="story"
-      className="relative overflow-hidden bg-ivory-canvas py-20 sm:py-28 px-4 sm:px-6"
+      className="relative overflow-hidden bg-ivory-canvas/30 py-20 sm:py-28 px-4 sm:px-6"
     >
       <div
         className="pointer-events-none absolute inset-0 botanical-lattice opacity-45"
