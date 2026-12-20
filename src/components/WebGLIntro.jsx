@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import * as THREE from 'three';
 import { INVITATION_CONTENT as content } from '../data/content';
-import { EditorialFlourish } from './FloralBotanicals';
 
 const INTRO_BG_VERTEX = `
   varying vec2 vUv;
@@ -39,14 +38,14 @@ const INTRO_BG_FRAGMENT = `
     vec3 baseBg = mix(softCore, softMid, smoothstep(0.0, 0.58, dist));
     baseBg = mix(baseBg, softEdge, smoothstep(0.58, 1.2, dist));
 
-    // Radiant golden-pearl spotlight & rotating sunbeams when the light turns on
+    // Volumetric rotating golden sunbeams when spotlight illuminates
     float angle = atan(uv.y, uv.x);
-    float rays = 0.5 + 0.5 * sin(angle * 10.0 + uTime * 0.45) * cos(angle * 6.0 - uTime * 0.3);
+    float rays = 0.5 + 0.5 * sin(angle * 10.0 + uTime * 0.42) * cos(angle * 6.0 - uTime * 0.28);
     float centerBloom = exp(-dist * 2.2) * uLightOn;
 
     vec3 warmSun = vec3(1.0, 0.94, 0.82);
     vec3 finalCol = mix(baseBg, vec3(1.0, 0.986, 0.968), centerBloom * 0.55);
-    finalCol += warmSun * (centerBloom * 0.16 + rays * exp(-dist * 1.6) * 0.085 * uLightOn);
+    finalCol += warmSun * (centerBloom * 0.16 + rays * exp(-dist * 1.6) * 0.09 * uLightOn);
 
     gl_FragColor = vec4(finalCol, 1.0);
   }
@@ -67,7 +66,7 @@ const POINT_VERTEX = `
     vAlpha = uAlpha * (0.5 + 0.5 * (0.5 + 0.5 * sin(uTime * 2.2 + aPhase)));
     vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
     gl_Position = projectionMatrix * mvPos;
-    gl_PointSize = aSize * uPixelRatio * (19.0 / max(-mvPos.z, 1.0));
+    gl_PointSize = aSize * uPixelRatio * (18.0 / max(-mvPos.z, 1.0));
   }
 `;
 
@@ -109,22 +108,10 @@ function createPetalGeo() {
   return geo;
 }
 
-const STAGE_LABELS = {
-  rings: '01 • Two Rings Approaching',
-  meet: '02 • Meeting in the Center',
-  light: '03 • Golden Light',
-  celebration: '04 • Celebration of Joy',
-  names: '05 • Mehvish & Fahad',
-};
-
 /**
  * 20-Second Light-Theme Movie-Style 3D WebGL Opening Sequence
- * Starts directly with Left & Right Rings (no Bismillah screen):
- * Act 1 (0.0s - 5.4s)  : Left Gold Ring & Right Rose-Gold Diamond Ring glide in with sparkle trails
- * Act 2 (5.4s - 7.4s)  : Both rings meet & interlock at center with dual shockwave halos
- * Act 3 (7.0s - 9.2s)  : Golden sunlight bloom turns on + orbital filigree halos appear
- * Act 4 (9.0s - 11.4s) : Celebration burst (360 sparkles + 75 tumbling petals) + poetic subtitle
- * Act 5 (11.4s - 20.0s): Frosted glass-ivory plaque & couple name reveal before entering main card
+ * Clean, minimal cinema UI matching the original floating layout in soft blush-ivory light colors,
+ * starting directly with the Left & Right Rings (no Bismillah screen).
  */
 export default function WebGLIntro({ onComplete }) {
   const canvasRef = useRef(null);
@@ -157,7 +144,7 @@ export default function WebGLIntro({ onComplete }) {
     renderer.autoClear = false;
     container.appendChild(renderer.domElement);
 
-    // 1. Light Blush-Ivory Background Silk Shader
+    // 1. Light Blush-Ivory Silk Background Shader
     const bgScene = new THREE.Scene();
     const bgCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
     const bgUniforms = {
@@ -200,7 +187,7 @@ export default function WebGLIntro({ onComplete }) {
     centerSpot.position.set(0, 0.5, 3.2);
     scene.add(centerSpot);
 
-    // Soft Ambient Floating Bokeh Dust
+    // Soft Floating Bokeh Dust
     const dustCount = 130;
     const dustPos = new Float32Array(dustCount * 3);
     const dustSizes = new Float32Array(dustCount);
@@ -286,47 +273,6 @@ export default function WebGLIntro({ onComplete }) {
     diamond.scale.set(1.05, 0.85, 1.05);
     solitaireGroup.add(diamond);
 
-    // Rich Antique-Gold & Rose Sparkle Comet Trails behind incoming rings
-    const trailCount = 90;
-    const trailPos = new Float32Array(trailCount * 3);
-    const trailSizes = new Float32Array(trailCount);
-    const trailPhases = new Float32Array(trailCount);
-    const trailCols = new Float32Array(trailCount * 3);
-
-    for (let i = 0; i < trailCount; i += 1) {
-      const isLeft = i < trailCount / 2;
-      trailPos[i * 3] = isLeft ? -8 : 8;
-      trailPos[i * 3 + 1] = (Math.random() - 0.5) * 0.6;
-      trailPos[i * 3 + 2] = (Math.random() - 0.5) * 0.5;
-      trailSizes[i] = 6 + Math.random() * 11;
-      trailPhases[i] = Math.random() * Math.PI * 2;
-      const c = isLeft ? new THREE.Color('#C89B54') : new THREE.Color('#C97E78');
-      trailCols[i * 3] = c.r;
-      trailCols[i * 3 + 1] = c.g;
-      trailCols[i * 3 + 2] = c.b;
-    }
-
-    const trailGeo = new THREE.BufferGeometry();
-    trailGeo.setAttribute('position', new THREE.BufferAttribute(trailPos, 3));
-    trailGeo.setAttribute('aSize', new THREE.BufferAttribute(trailSizes, 1));
-    trailGeo.setAttribute('aPhase', new THREE.BufferAttribute(trailPhases, 1));
-    trailGeo.setAttribute('aColor', new THREE.BufferAttribute(trailCols, 3));
-
-    const trailUniforms = {
-      uTime: { value: 0 },
-      uAlpha: { value: 0.85 },
-      uPixelRatio: { value: pixelRatio },
-    };
-    const trailMat = new THREE.ShaderMaterial({
-      vertexShader: POINT_VERTEX,
-      fragmentShader: POINT_FRAGMENT,
-      uniforms: trailUniforms,
-      transparent: true,
-      depthWrite: false,
-      blending: THREE.NormalBlending,
-    });
-    stageGroup.add(new THREE.Points(trailGeo, trailMat));
-
     // Dual Expanding Shockwave Halos when Rings Meet
     const waveGeo = new THREE.TorusGeometry(0.95, 0.024, 16, 84);
     const waveMat1 = new THREE.MeshBasicMaterial({ color: '#C89B54', transparent: true, opacity: 0 });
@@ -335,7 +281,7 @@ export default function WebGLIntro({ onComplete }) {
     const shockwave2 = new THREE.Mesh(waveGeo, waveMat2);
     stageGroup.add(shockwave1, shockwave2);
 
-    // Orbital Filigree Halos + Starlight Gems
+    // Orbital Filigree Halos
     const haloGeo1 = new THREE.TorusGeometry(1.55, 0.014, 16, 100);
     const haloMat1 = new THREE.MeshBasicMaterial({ color: '#B68F56', transparent: true, opacity: 0 });
     const halo1 = new THREE.Mesh(haloGeo1, haloMat1);
@@ -347,19 +293,6 @@ export default function WebGLIntro({ onComplete }) {
     const halo2 = new THREE.Mesh(haloGeo2, haloMat2);
     halo2.rotation.set(-1.1, -0.35, 0.2);
     stageGroup.add(halo2);
-
-    const orbitSparkleGeo = new THREE.OctahedronGeometry(0.048, 0);
-    const orbitSparkleMat = new THREE.MeshBasicMaterial({
-      color: '#D5AF6E',
-      transparent: true,
-      opacity: 0,
-    });
-    const orbitSparkles = [];
-    for (let i = 0; i < 6; i += 1) {
-      const sp = new THREE.Mesh(orbitSparkleGeo, orbitSparkleMat);
-      stageGroup.add(sp);
-      orbitSparkles.push({ mesh: sp, angle: (i * Math.PI * 2) / 6, radius: 1.5, speed: 0.55 + (i % 3) * 0.16 });
-    }
 
     // 3D Celebration Sparkle Fountain (360 particles)
     const burstCount = 360;
@@ -382,7 +315,7 @@ export default function WebGLIntro({ onComplete }) {
 
       const theta = Math.random() * Math.PI * 2;
       const phi = Math.acos(2 * Math.random() - 1);
-      const speed = 1.15 + Math.random() * 3.6;
+      const speed = 1.2 + Math.random() * 3.8;
       burstVel.push({
         vx: Math.sin(phi) * Math.cos(theta) * speed,
         vy: Math.abs(Math.cos(phi)) * speed * 0.9 + 0.75,
@@ -417,8 +350,8 @@ export default function WebGLIntro({ onComplete }) {
     });
     scene.add(new THREE.Points(burstGeo, burstMat));
 
-    // 3D Celebration Tumbling Petals (75 petals)
-    const petalCount = 75;
+    // 3D Celebration Tumbling Petals (70 petals)
+    const petalCount = 70;
     const petalGeo = createPetalGeo();
     const petalMat = new THREE.MeshStandardMaterial({
       color: '#FFFFFF',
@@ -453,7 +386,7 @@ export default function WebGLIntro({ onComplete }) {
         rx: Math.random() * 6,
         ry: Math.random() * 6,
         rz: Math.random() * 6,
-        scale: 0.78 + Math.random() * 0.85,
+        scale: 0.75 + Math.random() * 0.85,
       });
       petalMesh.setColorAt(i, petalPalette[i % petalPalette.length]);
     }
@@ -486,7 +419,6 @@ export default function WebGLIntro({ onComplete }) {
       const t = clock.elapsedTime;
       bgUniforms.uTime.value = t;
       dustUniforms.uTime.value = t;
-      trailUniforms.uTime.value = t;
       burstUniforms.uTime.value = t;
 
       // ACT 1 (0.0s - 5.4s): Start directly with Left & Right Rings gliding in
@@ -502,33 +434,18 @@ export default function WebGLIntro({ onComplete }) {
       leftRing.position.x = -spreadX + (spreadX - meetX) * approach;
       rightRing.position.x = spreadX - (spreadX - meetX) * approach;
 
-      leftRing.rotation.set(0.35, 0.42 + (1 - approach) * Math.PI * 2.2, -0.2);
-      rightRing.rotation.set(-0.3, -0.45 - (1 - approach) * Math.PI * 2.2, 0.22);
-
-      // Update comet sparkle trail behind each incoming ring
-      const trailPosAttr = trailGeo.attributes.position;
-      const trailFade = Math.max(0, 1 - Math.max(0, t - 4.8) / 1.0);
-      trailUniforms.uAlpha.value = t < 5.8 ? 0.88 * trailFade : 0;
-      for (let i = 0; i < trailCount; i += 1) {
-        const isLeft = i < trailCount / 2;
-        const idxRatio = (i % (trailCount / 2)) / (trailCount / 2);
-        const baseX = isLeft ? leftRing.position.x : rightRing.position.x;
-        const dir = isLeft ? -1 : 1;
-        const offsetX = dir * (0.35 + idxRatio * 2.2) * (1 - approach * 0.75);
-        const waveY = Math.sin(t * 5.0 + i) * 0.28 * (1 - idxRatio * 0.4);
-        trailPosAttr.setXYZ(i, baseX + offsetX, waveY, Math.sin(i * 1.7) * 0.35);
-      }
-      trailPosAttr.needsUpdate = true;
+      leftRing.rotation.set(0.35, 0.42 + (1 - approach) * Math.PI * 2.0, -0.2);
+      rightRing.rotation.set(-0.3, -0.45 - (1 - approach) * Math.PI * 2.0, 0.22);
 
       // ACT 2 (5.3s - 7.4s): Both meet in center + Dual Shockwaves + Camera push-in
       if (t >= 5.3 && t < 7.6) {
         if (t < 7.0) setStageSafe('meet');
-        const p1 = (t - 5.3) / 1.9;
+        const p1 = (t - 5.3) / 1.8;
         shockwave1.scale.setScalar(1 + p1 * 4.0);
-        waveMat1.opacity = Math.max(0, (1 - p1) * 0.75);
+        waveMat1.opacity = Math.max(0, (1 - p1) * 0.78);
 
         if (t >= 5.65) {
-          const p2 = (t - 5.65) / 1.9;
+          const p2 = (t - 5.65) / 1.8;
           shockwave2.scale.setScalar(1 + p2 * 3.4);
           waveMat2.opacity = Math.max(0, (1 - p2) * 0.65);
         }
@@ -540,8 +457,8 @@ export default function WebGLIntro({ onComplete }) {
       const camZoom = easeInOutCubic((t - 4.0) / 3.4);
       camera.position.z = 7.6 - camZoom * 1.75;
 
-      // ACT 3 (7.0s - 9.2s): Golden Sunlight Bloom Turns On!
-      const lightProg = easeInOutCubic((t - 7.0) / 2.0);
+      // ACT 3 (7.0s - 9.2s): Golden Sunlight Turns On!
+      const lightProg = easeInOutCubic((t - 7.0) / 1.9);
       bgUniforms.uLightOn.value = lightProg;
       ambient.intensity = 1.35 + lightProg * 0.45;
       keyLight.intensity = 2.8 + lightProg * 1.2;
@@ -551,26 +468,13 @@ export default function WebGLIntro({ onComplete }) {
         setStageSafe('light');
       }
 
-      // Fade in Orbital Filigree Halos + Starlight Gems
-      haloMat1.opacity = lightProg * 0.5;
-      haloMat2.opacity = lightProg * 0.42;
+      haloMat1.opacity = lightProg * 0.48;
+      haloMat2.opacity = lightProg * 0.4;
       halo1.rotation.z = t * 0.25;
       halo2.rotation.z = -t * 0.2;
 
-      orbitSparkleMat.opacity = lightProg * 0.9;
-      orbitSparkles.forEach((s, idx) => {
-        const a = s.angle + t * s.speed;
-        s.mesh.position.set(
-          Math.cos(a) * s.radius,
-          Math.sin(a * 1.3) * 0.55,
-          Math.sin(a) * s.radius * 0.6
-        );
-        s.mesh.scale.setScalar(0.55 + 0.45 * Math.sin(t * 3.2 + idx));
-      });
-
-      // Gently lift rings upward to frame the frosted ivory name card below
       const liftProg = easeInOutCubic((t - 8.2) / 2.2);
-      stageGroup.position.y = liftProg * (isNarrow ? 1.25 : 1.18);
+      stageGroup.position.y = liftProg * (isNarrow ? 1.15 : 1.05);
       stageGroup.rotation.y = Math.sin(Math.max(0, t - 5.4) * 0.55) * 0.25;
       diamond.rotation.y = t * 1.35;
 
@@ -581,22 +485,22 @@ export default function WebGLIntro({ onComplete }) {
         const posAttr = burstGeo.attributes.position;
         for (let i = 0; i < burstCount; i += 1) {
           const v = burstVel[i];
-          const px = posAttr.getX(i) + v.vx * delta * 0.5;
-          const py = posAttr.getY(i) + (v.vy - burstAge * 0.38) * delta * 0.5;
-          const pz = posAttr.getZ(i) + v.vz * delta * 0.5;
+          const px = posAttr.getX(i) + v.vx * delta * 0.55;
+          const py = posAttr.getY(i) + (v.vy - burstAge * 0.52) * delta * 0.55;
+          const pz = posAttr.getZ(i) + v.vz * delta * 0.55;
           posAttr.setXYZ(i, px, py, pz);
           v.vx *= 0.992;
           v.vz *= 0.992;
         }
         posAttr.needsUpdate = true;
-        burstUniforms.uAlpha.value = Math.max(0.22, Math.min(0.92, 1.05 - burstAge * 0.07));
+        burstUniforms.uAlpha.value = Math.max(0.2, Math.min(0.95, 1.05 - burstAge * 0.08));
 
-        petalMat.opacity = Math.max(0.28, Math.min(0.85, 1.05 - burstAge * 0.06));
+        petalMat.opacity = Math.max(0.25, Math.min(0.85, 1.05 - burstAge * 0.07));
         for (let i = 0; i < petalCount; i += 1) {
           const ps = petalStates[i];
-          ps.x += ps.vx * delta * 0.42;
-          ps.y += (ps.vy - burstAge * 0.5) * delta * 0.42;
-          ps.z += ps.vz * delta * 0.42;
+          ps.x += ps.vx * delta * 0.45;
+          ps.y += (ps.vy - burstAge * 0.68) * delta * 0.45;
+          ps.z += ps.vz * delta * 0.45;
           ps.vx *= 0.992;
           ps.vz *= 0.992;
           dummy.position.set(ps.x, ps.y, ps.z);
@@ -608,7 +512,7 @@ export default function WebGLIntro({ onComplete }) {
         petalMesh.instanceMatrix.needsUpdate = true;
       }
 
-      // ACT 5 (11.4s - 20.0s): Frosted Ivory Plaque & Couple Name Reveal
+      // ACT 5 (11.4s - 20.0s): Couple Name Display & Venue Reveal
       if (t >= 11.4) {
         setStageSafe('names');
       }
@@ -633,8 +537,6 @@ export default function WebGLIntro({ onComplete }) {
       bgMat.dispose();
       dustGeo.dispose();
       dustMat.dispose();
-      trailGeo.dispose();
-      trailMat.dispose();
       ringGeo.dispose();
       goldMat.dispose();
       roseMat.dispose();
@@ -648,8 +550,6 @@ export default function WebGLIntro({ onComplete }) {
       haloMat1.dispose();
       haloGeo2.dispose();
       haloMat2.dispose();
-      orbitSparkleGeo.dispose();
-      orbitSparkleMat.dispose();
       burstGeo.dispose();
       burstMat.dispose();
       petalGeo.dispose();
@@ -660,8 +560,6 @@ export default function WebGLIntro({ onComplete }) {
       }
     };
   }, [onComplete]);
-
-  const stageText = STAGE_LABELS[stage];
 
   return (
     <motion.div
@@ -676,33 +574,14 @@ export default function WebGLIntro({ onComplete }) {
       {/* Fullscreen Light-Theme 20-Second WebGL Cinema Canvas */}
       <div ref={canvasRef} className="absolute inset-0 h-full w-full" />
 
-      {/* Delicate Ornamental Stage Frame */}
-      <div className="pointer-events-none fixed inset-3 sm:inset-5 z-10 rounded-3xl border border-mauve/30" />
-
-      {/* Top Light-Theme Cinema HUD: Chapter Indicator + Skip Intro */}
-      <div className="fixed top-4 sm:top-6 left-4 sm:left-6 right-4 sm:right-6 z-20 flex items-center justify-between gap-2">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={stage}
-            initial={{ opacity: 0, y: -6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 6 }}
-            transition={{ duration: 0.35 }}
-            className="hidden sm:inline-flex items-center gap-2 rounded-full border border-mauve/40 bg-ivory-paper/85 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.18em] text-mauve-deep backdrop-blur-md shadow-sm"
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-gold animate-pulse" />
-            <span>{stageText}</span>
-          </motion.div>
-        </AnimatePresence>
-
-        <button
-          type="button"
-          onClick={onComplete}
-          className="ml-auto rounded-full border border-mauve/45 bg-ivory-paper/85 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-ink backdrop-blur-md shadow-sm transition hover:bg-mauve-deep hover:text-ivory-paper"
-        >
-          {content.skipIntro} →
-        </button>
-      </div>
+      {/* Top Skip Intro Control */}
+      <button
+        type="button"
+        onClick={onComplete}
+        className="fixed top-5 right-5 z-20 rounded-full border border-mauve/45 bg-ivory-paper/85 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-ink backdrop-blur-md transition hover:bg-mauve-deep hover:text-ivory-paper"
+      >
+        {content.skipIntro} →
+      </button>
 
       {/* Act 4: Poetic Celebration Whisper right as Sparkles Burst */}
       <AnimatePresence>
@@ -712,53 +591,43 @@ export default function WebGLIntro({ onComplete }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10, transition: { duration: 0.6 } }}
             transition={{ duration: 0.8 }}
-            className="pointer-events-none relative z-10 flex h-full w-full flex-col items-center justify-end pb-20 sm:pb-24 px-4 text-center"
+            className="pointer-events-none relative z-10 flex h-full w-full flex-col items-center justify-end pb-24 sm:pb-28 px-4 text-center"
           >
-            <div className="ivory-card rounded-full px-7 py-3.5 shadow-soft">
-              <p className="font-serif italic text-xl sm:text-2xl text-mauve-deep">
-                {content.introSubtitle}
-              </p>
-              <p className="mt-0.5 font-display text-[11px] sm:text-xs uppercase tracking-[0.28em] text-ink-soft">
-                {content.event.title}
-              </p>
-            </div>
+            <p className="font-serif italic text-2xl sm:text-3xl text-mauve-deep">
+              {content.introSubtitle}
+            </p>
+            <p className="mt-1.5 font-display text-xs sm:text-sm uppercase tracking-[0.3em] text-ink-soft">
+              {content.event.title}
+            </p>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Act 5: Frosted Glass-Ivory Editorial Plaque & Couple Name Reveal */}
-      <div className="pointer-events-none relative z-10 flex h-full w-full flex-col items-center justify-end pb-10 sm:pb-14 px-4 text-center">
+      {/* Act 5: Clean Floating Name Display & Venue Reveal (Original Layout in Light Colors) */}
+      <div className="pointer-events-none relative z-10 flex h-full w-full flex-col items-center justify-end pb-14 sm:pb-20 px-4 text-center">
         <AnimatePresence>
           {stage === 'names' && (
             <motion.div
-              initial={{ opacity: 0, y: 24, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.85, ease: 'easeOut' }}
-              className="ivory-card relative w-full max-w-xl rounded-3xl px-6 py-7 sm:px-10 sm:py-8 shadow-arch"
+              transition={{ duration: 0.8 }}
+              className="max-w-2xl"
             >
-              {/* Delicate Corner Brackets */}
-              <div className="pointer-events-none absolute top-3.5 left-3.5 h-6 w-6 border-t border-l border-mauve/55 rounded-tl-lg" />
-              <div className="pointer-events-none absolute top-3.5 right-3.5 h-6 w-6 border-t border-r border-mauve/55 rounded-tr-lg" />
-              <div className="pointer-events-none absolute bottom-3.5 left-3.5 h-6 w-6 border-b border-l border-mauve/55 rounded-bl-lg" />
-              <div className="pointer-events-none absolute bottom-3.5 right-3.5 h-6 w-6 border-b border-r border-mauve/55 rounded-br-lg" />
-
               <motion.p
                 initial={{ opacity: 0, letterSpacing: '0.15em' }}
-                animate={{ opacity: 1, letterSpacing: '0.26em' }}
-                transition={{ delay: 0.2, duration: 0.85 }}
+                animate={{ opacity: 1, letterSpacing: '0.28em' }}
+                transition={{ delay: 0.25, duration: 0.9 }}
                 className="font-display text-xs sm:text-sm uppercase text-ink-soft"
               >
                 {content.event.title}
               </motion.p>
 
-              <EditorialFlourish className="my-2.5" />
-
-              <h1 className="font-serif italic font-semibold text-3xl sm:text-5xl leading-tight text-antique-gradient">
+              <h1 className="mt-3 font-serif italic font-semibold text-4xl sm:text-6xl leading-tight text-antique-gradient drop-shadow-sm">
                 <motion.span
-                  initial={{ opacity: 0, x: -32 }}
+                  initial={{ opacity: 0, x: -36 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.45, duration: 0.95, ease: 'easeOut' }}
+                  transition={{ delay: 0.5, duration: 1.0, ease: 'easeOut' }}
                   className="inline-block"
                 >
                   {content.couple.bride}
@@ -766,15 +635,15 @@ export default function WebGLIntro({ onComplete }) {
                 <motion.span
                   initial={{ opacity: 0, scale: 0.6 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 1.05, duration: 0.65 }}
+                  transition={{ delay: 1.15, duration: 0.7 }}
                   className="inline-block font-serif italic text-mauve-deep mx-1"
                 >
                   &amp;
                 </motion.span>{' '}
                 <motion.span
-                  initial={{ opacity: 0, x: 32 }}
+                  initial={{ opacity: 0, x: 36 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 1.4, duration: 0.95, ease: 'easeOut' }}
+                  transition={{ delay: 1.55, duration: 1.0, ease: 'easeOut' }}
                   className="inline-block"
                 >
                   {content.couple.groom}
@@ -782,16 +651,17 @@ export default function WebGLIntro({ onComplete }) {
               </h1>
 
               <motion.div
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 2.2, duration: 0.85 }}
-                className="mt-4 inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-full border border-mauve/35 bg-ivory-blush/85 px-5 py-1.5 text-xs font-display uppercase tracking-[0.18em] text-ink"
+                transition={{ delay: 2.45, duration: 0.9 }}
+                className="mt-4 space-y-1"
               >
-                <span>{content.event.fullDateDisplay}</span>
-                <span className="text-mauve-deep">•</span>
-                <span>{content.event.timeDisplay}</span>
-                <span className="text-mauve-deep">•</span>
-                <span className="text-mauve-deep font-medium">{content.venue.name}</span>
+                <p className="font-display text-xs sm:text-sm uppercase tracking-[0.24em] text-ink">
+                  {content.event.fullDateDisplay} • {content.event.timeDisplay}
+                </p>
+                <p className="text-xs uppercase tracking-[0.18em] text-mauve-deep">
+                  {content.venue.name}
+                </p>
               </motion.div>
             </motion.div>
           )}
