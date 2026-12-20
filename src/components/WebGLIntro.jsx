@@ -583,31 +583,27 @@ export default function WebGLIntro({ onComplete }) {
         {content.skipIntro} →
       </button>
 
-      {/* Act 4: Poetic Celebration Whisper right as Sparkles Burst */}
-      <AnimatePresence>
-        {stage === 'celebration' && (
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10, transition: { duration: 0.6 } }}
-            transition={{ duration: 0.8 }}
-            className="pointer-events-none relative z-10 flex h-full w-full flex-col items-center justify-end pb-24 sm:pb-28 px-4 text-center"
-          >
-            <p className="font-serif italic text-2xl sm:text-3xl text-mauve-deep">
-              {content.introSubtitle}
-            </p>
-            <p className="mt-1.5 font-display text-xs sm:text-sm uppercase tracking-[0.3em] text-ink-soft">
-              {content.event.title}
-            </p>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Act 4 & 5: Celebration Whisper -> Clean Name Display (Single Absolute Slot, Zero Jump) */}
+      <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-end pb-14 sm:pb-20 px-4 text-center">
+        <AnimatePresence mode="wait">
+          {stage === 'celebration' && (
+            <motion.div
+              key="celebration-caption"
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8, transition: { duration: 0.45 } }}
+              transition={{ duration: 0.7 }}
+              className="pb-6 sm:pb-8"
+            >
+              <p className="font-serif italic text-2xl sm:text-3xl text-mauve-deep">
+                {content.introSubtitle}
+              </p>
+            </motion.div>
+          )}
 
-      {/* Act 5: Clean Floating Name Display & Venue Reveal (Original Layout in Light Colors) */}
-      <div className="pointer-events-none relative z-10 flex h-full w-full flex-col items-center justify-end pb-14 sm:pb-20 px-4 text-center">
-        <AnimatePresence>
           {stage === 'names' && (
             <motion.div
+              key="names-caption"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -617,7 +613,7 @@ export default function WebGLIntro({ onComplete }) {
               <motion.p
                 initial={{ opacity: 0, letterSpacing: '0.15em' }}
                 animate={{ opacity: 1, letterSpacing: '0.28em' }}
-                transition={{ delay: 0.25, duration: 0.9 }}
+                transition={{ delay: 0.2, duration: 0.9 }}
                 className="font-display text-xs sm:text-sm uppercase text-ink-soft"
               >
                 {content.event.title}
@@ -627,7 +623,7 @@ export default function WebGLIntro({ onComplete }) {
                 <motion.span
                   initial={{ opacity: 0, x: -36 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.5, duration: 1.0, ease: 'easeOut' }}
+                  transition={{ delay: 0.45, duration: 1.0, ease: 'easeOut' }}
                   className="inline-block"
                 >
                   {content.couple.bride}
@@ -635,7 +631,7 @@ export default function WebGLIntro({ onComplete }) {
                 <motion.span
                   initial={{ opacity: 0, scale: 0.6 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 1.15, duration: 0.7 }}
+                  transition={{ delay: 1.1, duration: 0.7 }}
                   className="inline-block font-serif italic text-mauve-deep mx-1"
                 >
                   &amp;
@@ -643,7 +639,7 @@ export default function WebGLIntro({ onComplete }) {
                 <motion.span
                   initial={{ opacity: 0, x: 36 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 1.55, duration: 1.0, ease: 'easeOut' }}
+                  transition={{ delay: 1.5, duration: 1.0, ease: 'easeOut' }}
                   className="inline-block"
                 >
                   {content.couple.groom}
@@ -653,7 +649,7 @@ export default function WebGLIntro({ onComplete }) {
               <motion.div
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 2.45, duration: 0.9 }}
+                transition={{ delay: 2.35, duration: 0.9 }}
                 className="mt-4 space-y-1"
               >
                 <p className="font-display text-xs sm:text-sm uppercase tracking-[0.24em] text-ink">
