@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { FaCalendarPlus, FaClock, FaMapMarkerAlt } from 'react-icons/fa';
 import { GiRing } from 'react-icons/gi';
-import { useLanguage } from '../context/LanguageContext';
+import { INVITATION_CONTENT } from '../data/content';
 import { EditorialFlourish } from './FloralBotanicals';
 import WebGLSeal3D from './WebGLSeal3D';
 
@@ -59,7 +59,7 @@ function downloadEngagementIcs(content) {
  * Warm blush-ivory editorial showcase with December 29 highlight card and .ics calendar export.
  */
 export default function SaveTheDate() {
-  const { content } = useLanguage();
+  const content = INVITATION_CONTENT;
   const { event, saveTheDate, venue } = content;
 
   const calendarDays = useMemo(() => {

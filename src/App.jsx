@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { FaFilm, FaMusic, FaVolumeMute } from 'react-icons/fa';
-import { LanguageProvider, useLanguage } from './context/LanguageContext';
+import { INVITATION_CONTENT as content } from './data/content';
 import WebGLBackdrop from './components/WebGLBackdrop';
 import WebGLIntro from './components/WebGLIntro';
 import Navbar from './components/Navbar';
@@ -13,7 +13,6 @@ import Venue from './components/Venue';
  * Floating Ambient Music Toggle
  */
 function MusicToggle() {
-  const { content } = useLanguage();
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef(null);
   const ctxRef = useRef(null);
@@ -146,8 +145,6 @@ function MusicToggle() {
 }
 
 function FloatingControls({ onReplayIntro }) {
-  const { content } = useLanguage();
-
   return (
     <motion.button
       type="button"
@@ -191,30 +188,28 @@ export default function App() {
   }, [showIntro]);
 
   return (
-    <LanguageProvider>
-      <div className="relative min-h-screen bg-ivory-canvas text-ink selection:bg-mauve/25 selection:text-ink">
-        <AnimatePresence>
-          {showIntro && (
-            <WebGLIntro key={introRunKey} onComplete={handleCompleteIntro} />
-          )}
-        </AnimatePresence>
+    <div className="relative min-h-screen bg-ivory-canvas text-ink selection:bg-mauve/25 selection:text-ink">
+      <AnimatePresence>
+        {showIntro && (
+          <WebGLIntro key={introRunKey} onComplete={handleCompleteIntro} />
+        )}
+      </AnimatePresence>
 
-        {/* Full-Viewport Interactive WebGL Silk Shader & 3D Bokeh Particles */}
-        <WebGLBackdrop />
+      {/* Full-Viewport Interactive WebGL Silk Shader & 3D Bokeh Particles */}
+      <WebGLBackdrop />
 
-        {/* Top Sticky Transparent -> Solid Navigation */}
-        <Navbar />
+      {/* Top Sticky Transparent -> Solid Navigation */}
+      <Navbar />
 
-        {/* Main Invitation Sections in Order */}
-        <main className="relative z-10">
-          <Hero />
-          <SaveTheDate />
-          <Venue />
-        </main>
+      {/* Main Invitation Sections in Order */}
+      <main className="relative z-10">
+        <Hero />
+        <SaveTheDate />
+        <Venue />
+      </main>
 
-        {!showIntro && <FloatingControls onReplayIntro={handleReplayIntro} />}
-        {!showIntro && <MusicToggle />}
-      </div>
-    </LanguageProvider>
+      {!showIntro && <FloatingControls onReplayIntro={handleReplayIntro} />}
+      {!showIntro && <MusicToggle />}
+    </div>
   );
 }

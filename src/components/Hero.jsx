@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { FaChevronDown } from 'react-icons/fa';
-import { useLanguage } from '../context/LanguageContext';
+import { INVITATION_CONTENT } from '../data/content';
 import Countdown from './Countdown';
 import WebGLRings3D from './WebGLRings3D';
 import {
@@ -16,7 +16,6 @@ import {
  * balanced above-the-fold framing, and live countdown.
  */
 export default function Hero() {
-  const { lang, content } = useLanguage();
   const cardRef = useRef(null);
 
   // Smooth spring 3D tilt for the invitation card
@@ -38,7 +37,7 @@ export default function Hero() {
     mouseY.set(0);
   };
 
-  const { bismillah, bismillahTranslation, couple, event, venue, scrollLabel } = content;
+  const { bismillah, bismillahTranslation, couple, event, venue, scrollLabel } = INVITATION_CONTENT;
 
   return (
     <section
@@ -123,11 +122,7 @@ export default function Hero() {
 
                 {/* Couple Names */}
                 <div className="my-4 sm:my-5">
-                  <h1
-                    className={`font-serif font-semibold text-4xl sm:text-5xl leading-[1.12] text-antique-gradient ${
-                      lang === 'hi' ? 'not-italic' : 'italic'
-                    }`}
-                  >
+                  <h1 className="font-serif italic font-semibold text-4xl sm:text-5xl leading-[1.12] text-antique-gradient">
                     <span className="block">{couple.bride}</span>
                     <span className="my-0.5 block font-serif text-xl sm:text-2xl italic text-mauve-deep">
                       &amp;

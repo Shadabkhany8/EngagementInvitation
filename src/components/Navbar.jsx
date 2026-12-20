@@ -2,54 +2,13 @@ import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { HiMenuAlt3, HiX } from 'react-icons/hi';
 import { GiDiamondRing } from 'react-icons/gi';
-import { useLanguage } from '../context/LanguageContext';
-
-/**
- * Top Language Toggle Pill (English / हिंदी)
- */
-function LanguageToggle() {
-  const { lang, setLang } = useLanguage();
-
-  return (
-    <div
-      className="inline-flex items-center rounded-full border border-mauve/45 bg-ivory-paper/85 p-0.5 text-[11px] font-medium shadow-sm"
-      role="group"
-      aria-label="Language selector"
-    >
-      <button
-        type="button"
-        onClick={() => setLang('en')}
-        aria-pressed={lang === 'en'}
-        className={`rounded-full px-2.5 py-1 transition-all ${
-          lang === 'en'
-            ? 'bg-mauve-deep text-ivory-paper font-semibold shadow-sm'
-            : 'text-ink-soft hover:text-ink'
-        }`}
-      >
-        EN
-      </button>
-      <button
-        type="button"
-        onClick={() => setLang('hi')}
-        aria-pressed={lang === 'hi'}
-        className={`rounded-full px-2.5 py-1 transition-all ${
-          lang === 'hi'
-            ? 'bg-mauve-deep text-ivory-paper font-semibold shadow-sm'
-            : 'text-ink-soft hover:text-ink'
-        }`}
-      >
-        हिंदी
-      </button>
-    </div>
-  );
-}
+import { INVITATION_CONTENT } from '../data/content';
 
 /**
  * Sticky Responsive Navbar
- * Warm frosted ivory-blush header with crisp M & F monogram, EN/हिंदी switcher, and mobile drawer.
+ * Warm frosted ivory-blush header with crisp M & F monogram and mobile drawer.
  */
 export default function Navbar() {
-  const { content } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -84,13 +43,13 @@ export default function Navbar() {
             <GiDiamondRing className="text-lg" />
           </span>
           <span className="font-serif text-xl sm:text-2xl font-semibold uppercase tracking-[0.16em] text-antique-gradient leading-none">
-            {content.couple.monogram}
+            {INVITATION_CONTENT.couple.monogram}
           </span>
         </a>
 
         {/* Desktop Navigation Links */}
         <nav className="hidden md:flex items-center gap-7" aria-label="Main navigation">
-          {content.navigation.map((item) => (
+          {INVITATION_CONTENT.navigation.map((item) => (
             <a
               key={item.href}
               href={item.href}
@@ -101,15 +60,13 @@ export default function Navbar() {
           ))}
         </nav>
 
-        {/* Right Controls: Top Language Toggle + CTA / Mobile Hamburger */}
+        {/* Right Controls: Save the Date CTA / Mobile Hamburger */}
         <div className="flex items-center gap-2.5 sm:gap-3">
-          <LanguageToggle />
-
           <a
             href="#date"
             className="hidden md:inline-block rounded-full border border-mauve-deep/45 bg-ivory-paper/85 px-5 py-2 text-xs font-medium uppercase tracking-[0.18em] text-mauve-deep transition-all hover:bg-mauve-deep hover:text-ivory-paper shadow-sm"
           >
-            {content.navCta}
+            {INVITATION_CONTENT.navCta}
           </a>
 
           <button
@@ -136,7 +93,7 @@ export default function Navbar() {
             className="md:hidden overflow-hidden border-t border-mauve/25 bg-ivory-paper/95 backdrop-blur-lg"
           >
             <div className="flex flex-col space-y-1 px-6 py-5">
-              {content.navigation.map((item) => (
+              {INVITATION_CONTENT.navigation.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}

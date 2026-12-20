@@ -16,7 +16,7 @@ A modern, single-page **Engagement (Sagai / Ring Ceremony)** invitation website 
 - **Hero Section** with Bismillah header, interlocking gold rings & rotating mandala decoration, parallax backdrop, and live countdown timer
 - **Save the Date** with large `29 December` showcase, highlighted calendar card, and one-click `.ics` calendar download
 - **Venue & Map** featuring Oasis Green Farms details, embedded Google Map, and Get Directions link
-- **Extras:** WebGL silk shader & 3D petals, 3D rings, golden ring loading screen, sticky navbar with `EN | हिंदी` toggle, mobile drawer, and optional ambient sound toggle
+- **Extras:** WebGL silk shader & 3D petals, 3D rings, 20-second WebGL movie intro, sticky navbar, mobile drawer, and optional ambient sound toggle
 
 ---
 

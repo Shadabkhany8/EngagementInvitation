@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { FaClock, FaDirections, FaMapMarkerAlt } from 'react-icons/fa';
-import { useLanguage } from '../context/LanguageContext';
+import { INVITATION_CONTENT } from '../data/content';
 import { EditorialFlourish } from './FloralBotanicals';
 
 /**
@@ -9,8 +9,7 @@ import { EditorialFlourish } from './FloralBotanicals';
  * Displays Oasis Green Farms details, embedded Google Map, and Get Directions CTA.
  */
 export default function Venue() {
-  const { content } = useLanguage();
-  const { venue } = content;
+  const { venue } = INVITATION_CONTENT;
 
   return (
     <section

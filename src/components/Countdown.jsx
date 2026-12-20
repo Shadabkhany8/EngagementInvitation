@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { useLanguage } from '../context/LanguageContext';
+import { INVITATION_CONTENT as content } from '../data/content';
 
 /**
  * Calculates remaining days, hours, minutes, and seconds until target ISO timestamp.
@@ -23,7 +23,6 @@ function calculateTimeLeft(targetIso) {
  * Live Countdown Timer to 29th December Engagement Ceremony
  */
 export default function Countdown() {
-  const { content } = useLanguage();
   const targetIso = content.event.isoStartDateTime;
   const [timeLeft, setTimeLeft] = useState(() => calculateTimeLeft(targetIso));
 
