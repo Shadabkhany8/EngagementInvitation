@@ -11,8 +11,7 @@ import Venue from './components/Venue';
 import Footer from './components/Footer';
 
 /**
- * Golden Ring Page Loader
- * Displays briefly on initial load with a dual-ring gold spinner and couple monogram.
+ * Blush & Antique Gold Ring Page Loader
  */
 function GoldenLoader() {
   const { content } = useLanguage();
@@ -22,24 +21,21 @@ function GoldenLoader() {
       key="loader"
       initial={{ opacity: 1 }}
       exit={{ opacity: 0, transition: { duration: 0.7, ease: 'easeInOut' } }}
-      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-emerald-dark islamic-pattern"
+      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-ivory-canvas botanical-lattice"
       aria-label="Loading engagement invitation"
     >
       <div className="relative flex items-center justify-center w-32 h-32">
-        {/* Outer rotating gold ring */}
         <motion.div
           animate={{ rotate: 360 }}
           transition={{ repeat: Infinity, duration: 2.6, ease: 'linear' }}
-          className="absolute inset-0 rounded-full border-2 border-gold/25 border-t-gold border-r-rosegold"
+          className="absolute inset-0 rounded-full border-2 border-mauve/25 border-t-mauve-deep border-r-gold"
         />
-        {/* Inner counter-rotating ring */}
         <motion.div
           animate={{ rotate: -360 }}
           transition={{ repeat: Infinity, duration: 3.6, ease: 'linear' }}
-          className="absolute inset-3 rounded-full border border-gold-light/20 border-b-gold-light"
+          className="absolute inset-3 rounded-full border border-sage/25 border-b-sage"
         />
-        {/* Monogram */}
-        <span className="font-serif text-2xl font-semibold uppercase tracking-[0.14em] text-gold-gradient">
+        <span className="font-serif text-2xl font-semibold uppercase tracking-[0.14em] text-antique-gradient">
           {content.couple.monogram}
         </span>
       </div>
@@ -47,12 +43,12 @@ function GoldenLoader() {
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2 }}
-        className="mt-5 font-arabic text-xl text-gold-light/90"
+        className="mt-5 font-arabic text-xl text-mauve-deep"
         dir="rtl"
       >
         {content.bismillah}
       </motion.p>
-      <p className="mt-1 text-xs uppercase tracking-[0.28em] text-cream/70">
+      <p className="mt-1 text-xs uppercase tracking-[0.28em] text-ink-muted">
         {content.loaderLabel}
       </p>
     </motion.div>
@@ -61,8 +57,6 @@ function GoldenLoader() {
 
 /**
  * Floating Ambient Music Toggle
- * Uses optional audioUrl from content.js or synthesizes a soothing golden chime progression
- * via the browser Web Audio API so it works reliably offline without external audio files.
  */
 function MusicToggle() {
   const { content } = useLanguage();
@@ -111,7 +105,6 @@ function MusicToggle() {
       ctxRef.current.resume();
     }
 
-    // Gentle D-major / Hijaz-inspired warm harp arpeggio
     const chords = [
       [293.66, 369.99, 440.0, 587.33],
       [246.94, 369.99, 440.0, 493.88],
@@ -180,11 +173,11 @@ function MusicToggle() {
       whileTap={{ scale: 0.95 }}
       aria-label={isPlaying ? content.music.ariaMute : content.music.ariaPlay}
       title={isPlaying ? content.music.ariaMute : content.music.ariaPlay}
-      className="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 rounded-full glass-card px-4 py-2.5 text-xs font-medium text-gold-light shadow-gold transition hover:border-gold/70"
+      className="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 rounded-full ivory-card px-4 py-2.5 text-xs font-medium text-ink shadow-soft transition hover:border-mauve-deep/60"
     >
       <span
         className={`flex h-7 w-7 items-center justify-center rounded-full ${
-          isPlaying ? 'bg-gold text-emerald-dark animate-pulse' : 'bg-gold/15 text-gold'
+          isPlaying ? 'bg-mauve-deep text-ivory-paper animate-pulse' : 'bg-mauve/20 text-mauve-deep'
         }`}
       >
         {isPlaying ? <FaMusic className="text-xs" /> : <FaVolumeMute className="text-xs" />}
@@ -206,10 +199,10 @@ export default function App() {
 
   return (
     <LanguageProvider>
-      <div className="relative min-h-screen bg-emerald-dark text-cream selection:bg-gold/30 selection:text-cream">
+      <div className="relative min-h-screen bg-ivory-canvas text-ink selection:bg-mauve/25 selection:text-ink">
         <AnimatePresence>{loading && <GoldenLoader />}</AnimatePresence>
 
-        {/* Ambient Floating Golden Petals */}
+        {/* Ambient Floating Blush & Ivory Petals */}
         <Petals />
 
         {/* Top Sticky Transparent -> Solid Navigation */}

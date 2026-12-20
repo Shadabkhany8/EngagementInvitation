@@ -37,7 +37,7 @@ export default function Countdown() {
 
   if (timeLeft.total === 0) {
     return (
-      <div className="glass-card mx-auto inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium tracking-wider text-gold-light">
+      <div className="ivory-card mx-auto inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium tracking-wider text-mauve-deep">
         <span>{content.countdown.todayBanner}</span>
       </div>
     );
@@ -60,12 +60,12 @@ export default function Countdown() {
         <motion.div
           key={unit.key}
           whileHover={{ y: -3 }}
-          className="glass-card flex flex-col items-center justify-center rounded-2xl px-2 py-3 sm:px-4 sm:py-4"
+          className="ivory-card flex flex-col items-center justify-center rounded-2xl px-2 py-3 sm:px-4 sm:py-4"
         >
-          <span className="font-serif text-2xl font-semibold text-gold-light sm:text-4xl tabular-nums">
+          <span className="font-serif text-2xl font-semibold text-ink sm:text-4xl tabular-nums">
             {String(unit.value).padStart(2, '0')}
           </span>
-          <span className="mt-1 text-[10px] uppercase tracking-[0.2em] text-cream/75 sm:text-xs">
+          <span className="mt-1 text-[10px] uppercase tracking-[0.2em] text-mauve-deep sm:text-xs">
             {unit.label}
           </span>
         </motion.div>

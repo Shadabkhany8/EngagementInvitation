@@ -1,99 +1,48 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { FaCalendarAlt, FaChevronDown, FaMapMarkerAlt } from 'react-icons/fa';
+import { FaChevronDown } from 'react-icons/fa';
 import { useLanguage } from '../context/LanguageContext';
 import Countdown from './Countdown';
+import {
+  BottomLeftFloralCluster,
+  BottomRightFloralCluster,
+  CenterRoseWatermark,
+  EditorialFlourish,
+  TopLeftFloralCluster,
+  TopRightFloralCluster,
+} from './FloralBotanicals';
 
 /**
- * Rotating Mandala & Interlocking Gold Rings SVG Decoration
+ * Delicate Interlocking Engagement Rings Sketch (matching reference illustration)
  */
-function MandalaRingDecoration() {
+function DelicateRingsSketch() {
   return (
-    <div
-      className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden"
+    <svg
+      viewBox="0 0 88 52"
+      fill="none"
       aria-hidden="true"
+      className="h-9 w-16 text-ink-soft/75"
     >
-      {/* Outer delicate Islamic geometric mandala */}
-      <svg
-        viewBox="0 0 500 500"
-        className="h-[460px] w-[460px] sm:h-[620px] sm:w-[620px] lg:h-[740px] lg:w-[740px] opacity-25 animate-spin-slow"
-      >
-        <g stroke="#DFC17B" strokeWidth="0.8" fill="none">
-          <circle cx="250" cy="250" r="230" strokeDasharray="6 6" />
-          <circle cx="250" cy="250" r="205" />
-          <circle cx="250" cy="250" r="175" strokeDasharray="3 5" />
-          {Array.from({ length: 16 }).map((_, idx) => {
-            const angle = (idx * 360) / 16;
-            return (
-              <g key={idx} transform={`rotate(${angle} 250 250)`}>
-                <path d="M250 20 Q275 85 250 150 Q225 85 250 20 Z" strokeOpacity="0.55" />
-                <circle cx="250" cy="36" r="3" fill="#DFC17B" fillOpacity="0.5" />
-              </g>
-            );
-          })}
-        </g>
-      </svg>
-
-      {/* Counter-rotating rose-gold inner ring */}
-      <svg
-        viewBox="0 0 360 360"
-        className="absolute h-[320px] w-[320px] sm:h-[430px] sm:w-[430px] opacity-25 animate-spin-reverse-slow"
-      >
-        <g stroke="#D9A79C" strokeWidth="0.9" fill="none">
-          <circle cx="180" cy="180" r="162" strokeDasharray="10 6" />
-          <rect
-            x="65"
-            y="65"
-            width="230"
-            height="230"
-            transform="rotate(45 180 180)"
-            strokeOpacity="0.45"
-          />
-          <rect x="65" y="65" width="230" height="230" strokeOpacity="0.45" />
-        </g>
-      </svg>
-    </div>
+      <circle cx="31" cy="29" r="14" stroke="currentColor" strokeWidth="1.5" />
+      <circle cx="31" cy="29" r="11" stroke="currentColor" strokeWidth="0.8" strokeOpacity="0.6" />
+      <circle cx="53" cy="29" r="14" stroke="currentColor" strokeWidth="1.5" />
+      <circle cx="53" cy="29" r="11" stroke="currentColor" strokeWidth="0.8" strokeOpacity="0.6" />
+      {/* Small diamond solitaire */}
+      <polygon
+        points="53,8 59,14 53,20 47,14"
+        fill="#FFFDFB"
+        stroke="currentColor"
+        strokeWidth="1.2"
+      />
+      <path d="M47 14 H59" stroke="currentColor" strokeWidth="0.8" />
+    </svg>
   );
 }
 
 /**
- * Animated Interlocking Engagement Rings Emblem
- */
-function InterlockingRingsIcon() {
-  return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.85 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.9, delay: 0.25 }}
-      className="mx-auto my-3 flex items-center justify-center"
-      aria-hidden="true"
-    >
-      <svg viewBox="0 0 120 64" className="h-12 w-24 drop-shadow-[0_0_12px_rgba(223,193,123,0.45)]">
-        <defs>
-          <linearGradient id="ringGold1" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#FFF6DF" />
-            <stop offset="50%" stopColor="#DFC17B" />
-            <stop offset="100%" stopColor="#B08C46" />
-          </linearGradient>
-          <linearGradient id="ringRose" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#F5E4E0" />
-            <stop offset="50%" stopColor="#D9A79C" />
-            <stop offset="100%" stopColor="#B57A71" />
-          </linearGradient>
-        </defs>
-        {/* Left Ring */}
-        <circle cx="44" cy="34" r="19" fill="none" stroke="url(#ringGold1)" strokeWidth="4" />
-        {/* Right Ring */}
-        <circle cx="76" cy="34" r="19" fill="none" stroke="url(#ringRose)" strokeWidth="4" />
-        {/* Diamond Sparkle on Top */}
-        <polygon points="60,6 66,14 60,22 54,14" fill="#FFF9E8" stroke="#DFC17B" strokeWidth="1" />
-      </svg>
-    </motion.div>
-  );
-}
-
-/**
- * Hero Section with Parallax Backdrop, Bismillah, Couple Names, Date, Venue & Countdown
+ * Hero Section: Classical Floral Arch Engagement Invitation Card
+ * Features layered dusty-rose arch molding, watercolor corner florals, center rose
+ * watermark, classical serif typography, circular date seal, and live countdown.
  */
 export default function Hero() {
   const { lang, content } = useLanguage();
@@ -103,157 +52,173 @@ export default function Hero() {
     offset: ['start start', 'end start'],
   });
 
-  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '22%']);
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.25]);
-
+  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '16%']);
   const { bismillah, bismillahTranslation, couple, event, venue, scrollLabel } = content;
 
   return (
     <section
       id="home"
       ref={heroRef}
-      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-emerald-radial pt-24 pb-16 px-4 sm:px-6"
+      className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-blush-radial pt-24 pb-16 px-3 sm:px-6"
     >
-      {/* Parallax Islamic & Floral Pattern Backdrop */}
+      {/* Parallax Soft Botanical Backdrop */}
       <motion.div
         style={{ y: bgY }}
-        className="pointer-events-none absolute inset-0 islamic-pattern floral-pattern opacity-90"
+        className="pointer-events-none absolute inset-0 botanical-lattice opacity-80"
         aria-hidden="true"
       />
 
-      {/* Ambient warm radial glow */}
+      {/* Soft ambient blush & sage washes */}
       <div
-        className="pointer-events-none absolute top-1/4 left-1/2 -translate-x-1/2 h-96 w-96 rounded-full bg-gold/10 blur-[120px]"
+        className="pointer-events-none absolute -top-24 left-1/4 h-96 w-96 rounded-full bg-mauve-light/35 blur-[110px]"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute bottom-0 right-1/4 h-80 w-80 rounded-full bg-sage-soft/55 blur-[110px]"
         aria-hidden="true"
       />
 
-      {/* Rotating Mandala SVG */}
-      <MandalaRingDecoration />
-
-      {/* Main Centered Hero Content */}
+      {/* Bismillah Top Blessing */}
       <motion.div
-        style={{ opacity: contentOpacity }}
-        className="relative z-10 mx-auto max-w-4xl text-center"
+        initial={{ opacity: 0, y: -12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.75 }}
+        className="relative z-10 mb-5 text-center px-2"
       >
-        {/* Bismillah Header */}
-        <motion.div
-          initial={{ opacity: 0, y: -14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="mb-5"
-        >
-          <p
-            className="font-arabic text-xl sm:text-2xl md:text-3xl text-gold-light drop-shadow-sm"
-            dir="rtl"
-            lang="ar"
-          >
-            {bismillah}
-          </p>
-          <p className="mt-1 text-[11px] sm:text-xs tracking-[0.18em] uppercase text-cream/65">
-            {bismillahTranslation}
-          </p>
-        </motion.div>
-
-        {/* Ornamental Divider */}
-        <motion.div
-          initial={{ scaleX: 0 }}
-          animate={{ scaleX: 1 }}
-          transition={{ duration: 0.9, delay: 0.15 }}
-          className="mx-auto mb-5 flex items-center justify-center gap-3"
-        >
-          <span className="h-[1px] w-14 sm:w-24 bg-gradient-to-r from-transparent to-gold/80" />
-          <span className="text-[11px] uppercase tracking-[0.32em] text-rosegold-light font-medium">
-            {event.shortLabel}
-          </span>
-          <span className="h-[1px] w-14 sm:w-24 bg-gradient-to-l from-transparent to-gold/80" />
-        </motion.div>
-
-        {/* Interlocking Rings */}
-        <InterlockingRingsIcon />
-
-        {/* Couple Names */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.25 }}
-          className="my-2"
-        >
-          <h1
-            className={`font-serif font-semibold text-4xl sm:text-6xl md:text-7xl leading-tight tracking-wide text-gold-gradient drop-shadow-[0_4px_20px_rgba(0,0,0,0.45)] ${
-              lang === 'hi' ? 'not-italic' : 'italic'
-            }`}
-          >
-            <span className="block">{couple.bride}</span>
-            <span className="my-1 block font-serif text-2xl sm:text-3xl italic text-rosegold-light">
-              &amp;
-            </span>
-            <span className="block">{couple.groom}</span>
-          </h1>
-        </motion.div>
-
-        {/* Subtitle: "are getting engaged" */}
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="mt-3 font-serif text-xl sm:text-2xl md:text-3xl italic tracking-wide text-cream"
-        >
-          {couple.subtitle}
-        </motion.p>
-
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.5 }}
-          className="mx-auto mt-3 max-w-xl text-xs sm:text-sm leading-relaxed text-cream/80"
-        >
-          {couple.tagline}
-        </motion.p>
-
-        {/* Date & Venue Pills */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          className="mt-7 mb-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-5"
-        >
-          <div className="glass-card inline-flex items-center gap-2.5 rounded-full px-6 py-2.5 text-sm sm:text-base font-medium text-gold-light">
-            <FaCalendarAlt className="text-gold shrink-0" />
-            <span>{event.fullDateDisplay}</span>
-          </div>
-          <div className="glass-card inline-flex items-center gap-2.5 rounded-full px-6 py-2.5 text-sm sm:text-base font-medium text-cream">
-            <FaMapMarkerAlt className="text-rosegold shrink-0" />
-            <span>{venue.name}</span>
-          </div>
-        </motion.div>
-
-        {/* Live Countdown */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.75 }}
-        >
-          <Countdown />
-        </motion.div>
-
-        {/* Scroll-Down Indicator */}
-        <motion.a
-          href="#date"
-          aria-label="Scroll down to Save the Date"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.1 }}
-          className="mt-10 inline-flex flex-col items-center gap-1.5 text-xs uppercase tracking-[0.25em] text-gold-light/80 transition hover:text-gold"
-        >
-          <span>{scrollLabel}</span>
-          <motion.span
-            animate={{ y: [0, 7, 0] }}
-            transition={{ repeat: Infinity, duration: 1.8, ease: 'easeInOut' }}
-          >
-            <FaChevronDown className="text-sm" />
-          </motion.span>
-        </motion.a>
+        <p className="font-arabic text-xl sm:text-2xl text-mauve-deep" dir="rtl" lang="ar">
+          {bismillah}
+        </p>
+        <p className="mt-0.5 text-[10px] sm:text-xs tracking-[0.16em] uppercase text-ink-muted">
+          {bismillahTranslation}
+        </p>
       </motion.div>
+
+      {/* Architectural Floral Arch Invitation Card */}
+      <motion.div
+        initial={{ opacity: 0, y: 20, scale: 0.98 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.85, ease: 'easeOut' }}
+        className="relative z-10 mx-auto w-full max-w-[540px] px-2 sm:px-4"
+      >
+        {/* Watercolor Botanical Corner Clusters */}
+        <TopLeftFloralCluster className="absolute -top-8 -left-6 sm:-top-10 sm:-left-12 z-20 w-36 sm:w-52" />
+        <TopRightFloralCluster className="absolute -top-8 -right-6 sm:-top-10 sm:-right-12 z-20 w-36 sm:w-52" />
+        <BottomLeftFloralCluster className="absolute -bottom-8 -left-6 sm:-bottom-10 sm:-left-12 z-20 w-36 sm:w-52" />
+        <BottomRightFloralCluster className="absolute -bottom-8 -right-6 sm:-bottom-10 sm:-right-12 z-20 w-36 sm:w-52" />
+
+        {/* Outer Dusty-Rose Architectural Molding Frame */}
+        <div className="arch-outer-frame relative rounded-t-[270px] rounded-b-[28px] p-3 sm:p-5">
+          {/* Architectural Keystone Ornament at Arch Apex */}
+          <div
+            aria-hidden="true"
+            className="absolute left-1/2 -top-1.5 z-10 -translate-x-1/2 h-9 w-12 rounded-b-lg border border-mauve-deep/30 bg-gradient-to-b from-[#EFE0DA] to-[#C8A69E] shadow-sm"
+          />
+
+          {/* Stepped Inner Arch Groove */}
+          <div className="rounded-t-[256px] rounded-b-[20px] border border-[#9E7872]/35 bg-[#EAD8D2]/60 p-2 sm:p-3">
+            {/* Inner Cream-Ivory Paper Canvas */}
+            <div className="arch-inner-paper relative overflow-hidden rounded-t-[244px] rounded-b-[14px] px-5 pt-16 pb-12 sm:px-10 sm:pt-20 sm:pb-14 text-center">
+              {/* Faint Center Rose Watermark */}
+              <CenterRoseWatermark className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-64 sm:w-80" />
+
+              {/* Inner Content */}
+              <div className="relative z-10">
+                <EditorialFlourish className="mb-4" />
+
+                <h2 className="font-display text-lg sm:text-2xl font-medium tracking-[0.2em] uppercase text-ink">
+                  {event.title}
+                </h2>
+
+                <p className="mt-3 font-display text-[11px] sm:text-xs tracking-[0.18em] uppercase text-ink-soft leading-relaxed max-w-xs mx-auto">
+                  {couple.inviteEyebrow}
+                </p>
+
+                {/* Couple Names */}
+                <div className="relative my-6 sm:my-7">
+                  <h1
+                    className={`font-serif font-semibold text-4xl sm:text-5xl md:text-[52px] leading-tight text-antique-gradient ${
+                      lang === 'hi' ? 'not-italic' : 'italic'
+                    }`}
+                  >
+                    <span className="block">{couple.bride}</span>
+                    <span className="my-1 block font-serif text-2xl sm:text-3xl italic text-mauve-deep">
+                      &amp;
+                    </span>
+                    <span className="block">{couple.groom}</span>
+                  </h1>
+
+                  {/* Delicate Interlocking Rings beside the names */}
+                  <div className="mt-2 flex justify-center sm:absolute sm:right-2 sm:top-1/2 sm:-translate-y-1/2 sm:mt-0">
+                    <DelicateRingsSketch />
+                  </div>
+                </div>
+
+                {/* Editorial Date Seal Bar: 2026 | (29 DEC) | 7 PM Onwards */}
+                <div className="mx-auto my-6 flex max-w-sm items-center justify-center gap-3 sm:gap-5">
+                  <div className="flex-1 border-y border-ink-soft/35 py-1.5 text-xs sm:text-sm font-display tracking-[0.16em] text-ink">
+                    {event.year}
+                  </div>
+
+                  <div className="flex h-16 w-16 sm:h-[72px] sm:w-[72px] shrink-0 flex-col items-center justify-center rounded-full border border-ink-soft/60 bg-ivory-paper/85 shadow-sm">
+                    <span className="font-serif text-2xl sm:text-[26px] font-semibold leading-none text-ink">
+                      {event.dayNumber}
+                    </span>
+                    <span className="mt-0.5 font-display text-[10px] tracking-[0.14em] uppercase text-ink-soft">
+                      {event.shortMonth}
+                    </span>
+                  </div>
+
+                  <div className="flex-1 border-y border-ink-soft/35 py-1.5 text-[11px] sm:text-xs font-display tracking-[0.1em] uppercase text-ink">
+                    {event.timeDisplay}
+                  </div>
+                </div>
+
+                {/* Venue Name & City */}
+                <p className="font-display text-xs sm:text-sm font-medium tracking-[0.18em] uppercase text-ink">
+                  {venue.name}
+                </p>
+                <p className="mt-1 text-[11px] sm:text-xs tracking-[0.12em] uppercase text-ink-muted">
+                  {venue.addressLine2}
+                </p>
+
+                <p className="mx-auto mt-4 max-w-xs text-xs leading-relaxed text-ink-soft/90">
+                  {couple.tagline}
+                </p>
+
+                <EditorialFlourish className="mt-5" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </motion.div>
+
+      {/* Live Countdown Below Arch Card */}
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.75, delay: 0.35 }}
+        className="relative z-10 mt-10 w-full max-w-md"
+      >
+        <Countdown />
+      </motion.div>
+
+      {/* Scroll-Down Indicator */}
+      <motion.a
+        href="#date"
+        aria-label="Scroll down to Save the Date"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.8 }}
+        className="relative z-10 mt-8 inline-flex flex-col items-center gap-1.5 text-xs uppercase tracking-[0.25em] text-mauve-deep transition hover:text-ink"
+      >
+        <span>{scrollLabel}</span>
+        <motion.span
+          animate={{ y: [0, 6, 0] }}
+          transition={{ repeat: Infinity, duration: 1.8, ease: 'easeInOut' }}
+        >
+          <FaChevronDown className="text-sm" />
+        </motion.span>
+      </motion.a>
     </section>
   );
 }

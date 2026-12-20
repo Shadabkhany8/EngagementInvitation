@@ -31,6 +31,7 @@ export const TRANSLATIONS = {
       bride: 'Mehvish Khan',
       groom: 'Sayyed Fahad Ali',
       monogram: 'M & F',
+      inviteEyebrow: 'You are invited to the engagement of',
       subtitle: 'are getting engaged',
       tagline:
         'With the blessings of Allah and our beloved families, we invite you to share in the joy of our Sagai & Ring Ceremony.',
@@ -38,10 +39,11 @@ export const TRANSLATIONS = {
     },
 
     event: {
-      title: 'Engagement & Ring Ceremony',
+      title: 'Engagement Ceremony',
       shortLabel: 'Sagai • Ring Ceremony',
       dayNumber: SHARED_EVENT_META.dayNumber,
       monthName: 'December',
+      shortMonth: 'DEC',
       year: SHARED_EVENT_META.year,
       weekday: 'Tuesday',
       fullDateDisplay: '29th December',
@@ -169,6 +171,7 @@ export const TRANSLATIONS = {
       bride: 'मेहविश ख़ान',
       groom: 'सैय्यद फ़हद अली',
       monogram: 'M & F',
+      inviteEyebrow: 'आप सादर आमंत्रित हैं सगाई समारोह में',
       subtitle: 'की सगाई होने जा रही है',
       tagline:
         'अल्लाह के करम और हमारे परिवार वालों की दुआओं के साथ, हम आपको अपनी सगाई और रिंग सेरेमनी की ख़ुशियों में शामिल होने की दावत देते हैं।',
@@ -176,10 +179,11 @@ export const TRANSLATIONS = {
     },
 
     event: {
-      title: 'सगाई और रिंग सेरेमनी',
+      title: 'सगाई समारोह',
       shortLabel: 'सगाई • रिंग सेरेमनी',
       dayNumber: SHARED_EVENT_META.dayNumber,
       monthName: 'दिसंबर',
+      shortMonth: 'दिसंबर',
       year: SHARED_EVENT_META.year,
       weekday: 'मंगलवार',
       fullDateDisplay: '29 दिसंबर',
