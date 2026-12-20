@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import * as THREE from 'three';
 import { INVITATION_CONTENT as content } from '../data/content';
+import { BotanicalCornerFlourish } from './FloralBotanicals';
 
 const INTRO_BG_VERTEX = `
   varying vec2 vUv;
@@ -106,6 +107,51 @@ function createPetalGeo() {
   }
   geo.computeVertexNormals();
   return geo;
+}
+
+/**
+ * Creates a small 3D 5-petal blossom geometry for WebGL floating flowers.
+ */
+function createBlossomGeo() {
+  const shape = new THREE.Shape();
+  const petals = 5;
+  for (let i = 0; i < petals; i += 1) {
+    const a0 = (i * Math.PI * 2) / petals;
+    const aMid = a0 + Math.PI / petals;
+    const a1 = ((i + 1) * Math.PI * 2) / petals;
+    const rOuter = 0.16;
+    const rInner = 0.045;
+    if (i === 0) {
+      shape.moveTo(Math.cos(a0) * rInner, Math.sin(a0) * rInner);
+    }
+    shape.quadraticCurveTo(
+      Math.cos(aMid) * rOuter,
+      Math.sin(aMid) * rOuter,
+      Math.cos(a1) * rInner,
+      Math.sin(a1) * rInner
+    );
+  }
+  const geo = new THREE.ShapeGeometry(shape, 6);
+  const pos = geo.attributes.position;
+  for (let i = 0; i < pos.count; i += 1) {
+    const r = Math.hypot(pos.getX(i), pos.getY(i));
+    pos.setZ(i, r * r * 1.4);
+  }
+  geo.computeVertexNormals();
+  return geo;
+}
+
+function getResponsiveMetrics() {
+  const w = window.innerWidth;
+  const h = Math.max(window.innerHeight, 1);
+  const isNarrow = w < 640;
+  const aspect = w / h;
+  const ringScale = isNarrow ? Math.min(0.64, Math.max(0.48, aspect * 1.08)) : 1.0;
+  const baseZ = isNarrow ? 8.8 : 7.6;
+  const zoomDelta = isNarrow ? 1.15 : 1.75;
+  const spreadX = isNarrow ? 4.8 : 6.8;
+  const liftY = isNarrow ? 1.05 : 1.05;
+  return { isNarrow, ringScale, baseZ, zoomDelta, spreadX, liftY };
 }
 
 /**
@@ -229,6 +275,8 @@ export default function WebGLIntro({ onComplete }) {
 
     // Rings & Filigree Stage Group
     const stageGroup = new THREE.Group();
+    let metrics = getResponsiveMetrics();
+    stageGroup.scale.setScalar(metrics.ringScale);
     scene.add(stageGroup);
 
     const ringGeo = new THREE.TorusGeometry(0.76, 0.095, 32, 96);
@@ -392,9 +440,47 @@ export default function WebGLIntro({ onComplete }) {
     }
     if (petalMesh.instanceColor) petalMesh.instanceColor.needsUpdate = true;
 
+    // 3D Floating Blossom Flowers (24 delicate 5-petal flowers gently drifting)
+    const flowerCount = 24;
+    const flowerGeo = createBlossomGeo();
+    const flowerMat = new THREE.MeshStandardMaterial({
+      color: '#FFFFFF',
+      roughness: 0.42,
+      metalness: 0.1,
+      transparent: true,
+      opacity: 0.78,
+      side: THREE.DoubleSide,
+    });
+    const flowerMesh = new THREE.InstancedMesh(flowerGeo, flowerMat, flowerCount);
+    scene.add(flowerMesh);
+
+    const flowerStates = [];
+    const flowerPalette = [
+      new THREE.Color('#F3C4BF'),
+      new THREE.Color('#EAD0AB'),
+      new THREE.Color('#DDD0EA'),
+      new THREE.Color('#F9E4E0'),
+    ];
+    for (let i = 0; i < flowerCount; i += 1) {
+      flowerStates.push({
+        x: (Math.random() - 0.5) * 10,
+        y: (Math.random() - 0.5) * 8,
+        z: -1.5 + Math.random() * 2.5,
+        speedY: 0.18 + Math.random() * 0.22,
+        swayFreq: 0.6 + Math.random() * 0.6,
+        phase: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.9,
+        scale: 0.65 + Math.random() * 0.65,
+      });
+      flowerMesh.setColorAt(i, flowerPalette[i % flowerPalette.length]);
+    }
+    if (flowerMesh.instanceColor) flowerMesh.instanceColor.needsUpdate = true;
+
     const onResize = () => {
       const w = window.innerWidth;
       const h = Math.max(window.innerHeight, 1);
+      metrics = getResponsiveMetrics();
+      stageGroup.scale.setScalar(metrics.ringScale);
       renderer.setSize(w, h);
       bgUniforms.uResolution.value.set(w, h);
       camera.aspect = w / h;
@@ -427,15 +513,31 @@ export default function WebGLIntro({ onComplete }) {
       }
 
       const approach = easeOutCubic(t / 5.4);
-      const isNarrow = window.innerWidth < 640;
-      const spreadX = isNarrow ? 4.2 : 6.8;
       const meetX = 0.43;
 
-      leftRing.position.x = -spreadX + (spreadX - meetX) * approach;
-      rightRing.position.x = spreadX - (spreadX - meetX) * approach;
+      leftRing.position.x = -metrics.spreadX + (metrics.spreadX - meetX) * approach;
+      rightRing.position.x = metrics.spreadX - (metrics.spreadX - meetX) * approach;
 
       leftRing.rotation.set(0.35, 0.42 + (1 - approach) * Math.PI * 2.0, -0.2);
       rightRing.rotation.set(-0.3, -0.45 - (1 - approach) * Math.PI * 2.0, 0.22);
+
+      // Update gentle 3D floating blossom flowers throughout the intro
+      for (let i = 0; i < flowerCount; i += 1) {
+        const fs = flowerStates[i];
+        fs.y -= fs.speedY * delta;
+        if (fs.y < -4.6) fs.y = 4.6;
+        const sx = Math.sin(t * fs.swayFreq + fs.phase) * 0.3;
+        dummy.position.set(fs.x + sx, fs.y, fs.z);
+        dummy.rotation.set(
+          Math.sin(t * 0.7 + fs.phase) * 0.5,
+          Math.cos(t * 0.6 + fs.phase) * 0.5,
+          t * fs.rotSpeed + fs.phase
+        );
+        dummy.scale.setScalar(fs.scale * (metrics.isNarrow ? 0.78 : 1.0));
+        dummy.updateMatrix();
+        flowerMesh.setMatrixAt(i, dummy.matrix);
+      }
+      flowerMesh.instanceMatrix.needsUpdate = true;
 
       // ACT 2 (5.3s - 7.4s): Both meet in center + Dual Shockwaves + Camera push-in
       if (t >= 5.3 && t < 7.6) {
@@ -455,7 +557,7 @@ export default function WebGLIntro({ onComplete }) {
       }
 
       const camZoom = easeInOutCubic((t - 4.0) / 3.4);
-      camera.position.z = 7.6 - camZoom * 1.75;
+      camera.position.z = metrics.baseZ - camZoom * metrics.zoomDelta;
 
       // ACT 3 (7.0s - 9.2s): Golden Sunlight Turns On!
       const lightProg = easeInOutCubic((t - 7.0) / 1.9);
@@ -474,7 +576,7 @@ export default function WebGLIntro({ onComplete }) {
       halo2.rotation.z = -t * 0.2;
 
       const liftProg = easeInOutCubic((t - 8.2) / 2.2);
-      stageGroup.position.y = liftProg * (isNarrow ? 1.15 : 1.05);
+      stageGroup.position.y = liftProg * metrics.liftY;
       stageGroup.rotation.y = Math.sin(Math.max(0, t - 5.4) * 0.55) * 0.25;
       diamond.rotation.y = t * 1.35;
 
@@ -554,6 +656,8 @@ export default function WebGLIntro({ onComplete }) {
       burstMat.dispose();
       petalGeo.dispose();
       petalMat.dispose();
+      flowerGeo.dispose();
+      flowerMat.dispose();
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);
@@ -574,17 +678,30 @@ export default function WebGLIntro({ onComplete }) {
       {/* Fullscreen Light-Theme 20-Second WebGL Cinema Canvas */}
       <div ref={canvasRef} className="absolute inset-0 h-full w-full" />
 
+      {/* Botanical Corner Flowers (Responsive for Mobile & Desktop) */}
+      <motion.div
+        initial={{ opacity: 0, scale: 0.9 }}
+        animate={{ opacity: 0.9, scale: 1 }}
+        transition={{ duration: 1.2 }}
+        className="pointer-events-none fixed inset-0 z-10 overflow-hidden"
+      >
+        <BotanicalCornerFlourish className="absolute -top-2 -left-2 w-28 sm:w-44" />
+        <BotanicalCornerFlourish flipX className="hidden sm:block absolute -top-2 -right-2 w-44" />
+        <BotanicalCornerFlourish flipY className="absolute -bottom-2 -left-2 w-28 sm:w-44" />
+        <BotanicalCornerFlourish flipX flipY className="absolute -bottom-2 -right-2 w-28 sm:w-44" />
+      </motion.div>
+
       {/* Top Skip Intro Control */}
       <button
         type="button"
         onClick={onComplete}
-        className="fixed top-5 right-5 z-20 rounded-full border border-mauve/45 bg-ivory-paper/85 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-ink backdrop-blur-md transition hover:bg-mauve-deep hover:text-ivory-paper"
+        className="fixed top-4 right-4 sm:top-5 sm:right-5 z-20 rounded-full border border-mauve/45 bg-ivory-paper/85 px-3.5 py-1.5 sm:px-4 text-[11px] sm:text-xs font-medium uppercase tracking-[0.18em] text-ink backdrop-blur-md transition hover:bg-mauve-deep hover:text-ivory-paper"
       >
         {content.skipIntro} →
       </button>
 
       {/* Act 4 & 5: Celebration Whisper -> Clean Name Display (Single Absolute Slot, Zero Jump) */}
-      <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-end pb-14 sm:pb-20 px-4 text-center">
+      <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-end pb-12 sm:pb-20 px-5 text-center">
         <AnimatePresence mode="wait">
           {stage === 'celebration' && (
             <motion.div
@@ -608,18 +725,18 @@ export default function WebGLIntro({ onComplete }) {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.8 }}
-              className="max-w-2xl"
+              className="max-w-xs sm:max-w-2xl"
             >
               <motion.p
                 initial={{ opacity: 0, letterSpacing: '0.15em' }}
-                animate={{ opacity: 1, letterSpacing: '0.28em' }}
+                animate={{ opacity: 1, letterSpacing: '0.24em' }}
                 transition={{ delay: 0.2, duration: 0.9 }}
-                className="font-display text-xs sm:text-sm uppercase text-ink-soft"
+                className="font-display text-[11px] sm:text-sm uppercase text-ink-soft"
               >
                 {content.event.title}
               </motion.p>
 
-              <h1 className="mt-3 font-serif italic font-semibold text-4xl sm:text-6xl leading-tight text-antique-gradient drop-shadow-sm">
+              <h1 className="mt-2.5 sm:mt-3 font-serif italic font-semibold text-3xl sm:text-6xl leading-tight text-antique-gradient drop-shadow-sm">
                 <motion.span
                   initial={{ opacity: 0, x: -36 }}
                   animate={{ opacity: 1, x: 0 }}
