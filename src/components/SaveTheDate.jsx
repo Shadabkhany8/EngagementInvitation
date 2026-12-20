@@ -4,6 +4,7 @@ import { FaCalendarPlus, FaClock, FaMapMarkerAlt } from 'react-icons/fa';
 import { GiRing } from 'react-icons/gi';
 import { useLanguage } from '../context/LanguageContext';
 import { EditorialFlourish } from './FloralBotanicals';
+import WebGLSeal3D from './WebGLSeal3D';
 
 /**
  * Generates and triggers download of an .ics calendar file for the Engagement ceremony.
@@ -117,6 +118,9 @@ export default function SaveTheDate() {
           >
             <div className="pointer-events-none absolute top-4 left-4 h-7 w-7 border-t border-l border-mauve/55 rounded-tl-xl" />
             <div className="pointer-events-none absolute bottom-4 right-4 h-7 w-7 border-b border-r border-mauve/55 rounded-br-xl" />
+
+            {/* 3D WebGL Champagne & Rose Medallion Crest */}
+            <WebGLSeal3D className="-mt-2 mb-2" />
 
             <div className="inline-flex items-center gap-2 rounded-full border border-mauve/40 bg-ivory-blush/80 px-4 py-1 text-xs uppercase tracking-[0.2em] text-mauve-deep">
               <GiRing className="text-base text-gold-dark" />
