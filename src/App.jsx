@@ -7,7 +7,6 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import SaveTheDate from './components/SaveTheDate';
 import Venue from './components/Venue';
-import Footer from './components/Footer';
 
 /**
  * Blush & Antique Gold Ring Page Loader
@@ -214,7 +213,6 @@ export default function App() {
           <Venue />
         </main>
 
-        <Footer />
         <MusicToggle />
       </div>
     </LanguageProvider>

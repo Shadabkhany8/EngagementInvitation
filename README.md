@@ -22,7 +22,7 @@ A modern, single-page **Engagement (Sagai / Ring Ceremony)** invitation website 
 
 ## Editing Content
 
-All text, dates, venue address, Google Maps links, and blessings are centralized in:
+All text, dates, venue address, and Google Maps links are centralized in:
 
 ```text
 src/data/content.js

@@ -2,7 +2,7 @@
  * ============================================================================
  * ENGAGEMENT INVITATION CONTENT CONFIGURATION (ENGLISH & HINDI)
  * ----------------------------------------------------------------------------
- * Edit this single file to customize names, dates, venue details, and blessings
+ * Edit this single file to customize names, dates, and venue details
  * in both English ('en') and Hindi ('hi').
  * ============================================================================
  */
@@ -89,14 +89,6 @@ export const TRANSLATIONS = {
       mapTitle: 'Map showing Oasis Green Farms, near Choithram Circle',
     },
 
-    footer: {
-      headline: "We can't wait to celebrate our engagement with you, In Sha Allah",
-      duaArabic: 'بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ',
-      duaEnglish:
-        'May Allah bless you both, shower His blessings upon you, and unite you together in goodness.',
-      credit: 'Crafted with ❤️ for Mehvish Khan & Sayyed Fahad Ali',
-    },
-
     music: {
       enabled: true,
       soundOn: 'Sound On',
@@ -181,14 +173,6 @@ export const TRANSLATIONS = {
       directionsUrl: SHARED_EVENT_META.directionsUrl,
       directionsLabel: 'रास्ता देखें (Directions)',
       mapTitle: 'ओएसिस ग्रीन फ़ार्म्स, चोइथराम सर्कल के पास का मैप',
-    },
-
-    footer: {
-      headline: 'इंशा अल्लाह, हम आपके साथ अपनी सगाई की ख़ुशियां मनाने का बेसब्री से इंतज़ार कर रहे हैं',
-      duaArabic: 'بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ',
-      duaEnglish:
-        'अल्लाह आप दोनों को बरकत अता फ़रमाए, आप पर अपनी रहमत नाज़िल करे और आप दोनों को नेकी और भलाई में जोड़े रखे।',
-      credit: 'मेहविश ख़ान और सैय्यद फ़हद अली के लिए ❤️ से बनाया गया',
     },
 
     music: {
