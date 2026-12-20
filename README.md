@@ -15,15 +15,14 @@ A modern, single-page **Engagement (Sagai / Ring Ceremony)** invitation website 
 - **Emerald, Gold, Cream & Rose-Gold Palette** with subtle Islamic geometric tessellations and floral motifs
 - **Hero Section** with Bismillah header, interlocking gold rings & rotating mandala decoration, parallax backdrop, and live countdown timer
 - **Save the Date** with large `29 December` showcase, highlighted calendar card, and one-click `.ics` calendar download
-- **Our Story Timeline** with 4 editable milestones (First Meet, First Conversation, The Proposal, Engagement)
 - **Venue & Map** featuring Oasis Green Farms details, embedded Google Map, and Get Directions link
-- **Extras:** Floating golden petals, golden ring loading screen, sticky transparent-to-solid navbar, mobile drawer, and optional ambient sound toggle
+- **Extras:** WebGL silk shader & 3D petals, 3D rings, golden ring loading screen, sticky navbar with `EN | हिंदी` toggle, mobile drawer, and optional ambient sound toggle
 
 ---
 
 ## Editing Content
 
-All text, dates, venue address, Google Maps links, story milestones, and blessings are centralized in:
+All text, dates, venue address, Google Maps links, and blessings are centralized in:
 
 ```text
 src/data/content.js

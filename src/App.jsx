@@ -6,7 +6,6 @@ import WebGLBackdrop from './components/WebGLBackdrop';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import SaveTheDate from './components/SaveTheDate';
-import OurStory from './components/OurStory';
 import Venue from './components/Venue';
 import Footer from './components/Footer';
 
@@ -212,7 +211,6 @@ export default function App() {
         <main className="relative z-10">
           <Hero />
           <SaveTheDate />
-          <OurStory />
           <Venue />
         </main>
 

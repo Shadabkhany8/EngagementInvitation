@@ -2,8 +2,8 @@
  * ============================================================================
  * ENGAGEMENT INVITATION CONTENT CONFIGURATION (ENGLISH & HINDI)
  * ----------------------------------------------------------------------------
- * Edit this single file to customize names, dates, venue details, story
- * milestones, and blessings in both English ('en') and Hindi ('hi').
+ * Edit this single file to customize names, dates, venue details, and blessings
+ * in both English ('en') and Hindi ('hi').
  * ============================================================================
  */
 
@@ -76,51 +76,6 @@ export const TRANSLATIONS = {
       weekdays: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
     },
 
-    story: {
-      eyebrow: 'The Beginning',
-      heading: 'Two Families, One Prayer',
-      subtitle:
-        'When two families unite with sincere duas and Allah’s barakah, a beautiful lifelong bond begins.',
-      milestones: [
-        {
-          id: 'family-introduction',
-          key: 'familyIntroduction',
-          title: 'Family Introduction',
-          date: 'The Rishta',
-          icon: 'sparkles',
-          description:
-            'With the grace of Allah, our elders came together with warmth, respect, and hopeful prayers for a shared future.',
-        },
-        {
-          id: 'warm-gatherings',
-          key: 'warmGatherings',
-          title: 'Families Meet & Connect',
-          date: 'Blessed Meetings',
-          icon: 'chat',
-          description:
-            'Hearts connected effortlessly over heartfelt conversations and shared values — turning two respected households into one family.',
-        },
-        {
-          id: 'elders-blessings',
-          key: 'eldersBlessings',
-          title: "Parents' Blessings",
-          date: 'Alhamdulillah',
-          icon: 'heart',
-          description:
-            'Guided by faith, gratitude, and our parents’ wholehearted duas, both families happily gave their consent to this blessed bond.',
-        },
-        {
-          id: 'engagement',
-          key: 'engagement',
-          title: 'Engagement Ceremony',
-          date: '29th December',
-          icon: 'ring',
-          description:
-            'In Sha Allah, we gather with our loved ones at Oasis Green Farms to exchange rings and celebrate our Sagai evening together.',
-        },
-      ],
-    },
-
     venue: {
       eyebrow: 'The Venue',
       heading: 'Where We Celebrate',
@@ -154,7 +109,6 @@ export const TRANSLATIONS = {
     navigation: [
       { label: 'Home', href: '#home' },
       { label: 'Date', href: '#date' },
-      { label: 'Story', href: '#story' },
       { label: 'Venue', href: '#venue' },
     ],
   },
@@ -216,51 +170,6 @@ export const TRANSLATIONS = {
       weekdays: ['रवि', 'सोम', 'मंगल', 'बुध', 'गुरु', 'शुक्र', 'शनि'],
     },
 
-    story: {
-      eyebrow: 'एक नई शुरुआत',
-      heading: 'दो परिवार, एक दुआ',
-      subtitle:
-        'जब दो परिवार सच्चे दिल, नेक इरादे और अल्लाह की बरकत के साथ जुड़ते हैं, तो एक ख़ूबसूरत रिश्ता शुरू होता है।',
-      milestones: [
-        {
-          id: 'family-introduction',
-          key: 'familyIntroduction',
-          title: 'ख़ानदानों की मुलाक़ात',
-          date: 'रिश्ते की बात',
-          icon: 'sparkles',
-          description:
-            'अल्लाह के फ़ज़्ल से, दोनों परिवारों के बड़े बुज़ुर्ग मोहब्बत, इज़्ज़त और नेक उम्मीदों के साथ एक हुए।',
-        },
-        {
-          id: 'warm-gatherings',
-          key: 'warmGatherings',
-          title: 'बातचीत और अपनापन',
-          date: 'बरकत भरी मुलाक़ातें',
-          icon: 'chat',
-          description:
-            'दिल से हुई गुफ़्तगू और एक जैसी सोच ने दो ख़ानदानों को एक परिवार बना दिया।',
-        },
-        {
-          id: 'elders-blessings',
-          key: 'eldersBlessings',
-          title: 'बड़ों की दुआ और रज़ामंदी',
-          date: 'अल्हम्दुलिल्लाह',
-          icon: 'heart',
-          description:
-            'ईमान, शुक्रगुज़ारी और वालिदैन की दिल से निकली दुआओं के साथ दोनों परिवारों ने ख़ुशी-ख़ुशी इस रिश्ते को क़ुबूल किया।',
-        },
-        {
-          id: 'engagement',
-          key: 'engagement',
-          title: 'सगाई की रस्म',
-          date: '29 दिसंबर',
-          icon: 'ring',
-          description:
-            'इंशा अल्लाह, हम ओएसिस ग्रीन फ़ार्म्स में अपनों के बीच अंगूठियां बदलकर अपनी सगाई की ख़ुशियां मनाएंगे।',
-        },
-      ],
-    },
-
     venue: {
       eyebrow: 'जगह',
       heading: 'जश्न का पता',
@@ -294,7 +203,6 @@ export const TRANSLATIONS = {
     navigation: [
       { label: 'होम', href: '#home' },
       { label: 'तारीख़', href: '#date' },
-      { label: 'कहानी', href: '#story' },
       { label: 'पता', href: '#venue' },
     ],
   },
